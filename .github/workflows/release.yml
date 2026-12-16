@@ -1,0 +1,39 @@
+name: Release
+
+# Push a tag like v1.0.2 (equal to the Version in kautkata/kautkata.php) to publish a GitHub release with the plugin zip.
+# The notes are that version's changelog from kautkata/readme.txt.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the plugin version
+        run: |
+          v=$(sed -n 's/^ \* Version: *//p' kautkata/kautkata.php)
+          stable=$(sed -n 's/^Stable tag: *//p' kautkata/readme.txt)
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME, plugin version $v"; exit 1; }
+          test "$v" = "$stable" || { echo "Stable tag $stable, plugin version $v"; exit 1; }
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Build the zip
+        run: sh build.sh
+      - name: Notes from the changelog
+        run: |
+          awk -v v="= $VERSION =" '$0 == v {on=1; next} on && /^= / {exit} on' kautkata/readme.txt | sed '/^$/d' > notes.md
+          test -s notes.md || { echo "No changelog entry for $VERSION in readme.txt"; exit 1; }
+          {
+            echo
+            echo "**Install:** download \`kautkata-$VERSION.zip\` below, then in wp-admin go to Plugins → Add New → Upload Plugin."
+            echo "Then open **Kautkata** in the menu and connect your site. Requires WordPress 6.7+ and PHP 7.4+."
+          } >> notes.md
+          cat notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "dist/kautkata-$VERSION.zip" --title "Kautkata $VERSION" --notes-file notes.md --verify-tag

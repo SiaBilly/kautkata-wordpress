@@ -86,7 +86,9 @@ SIA "Billy" in Riga, Latvia, the same team that makes the Kautkata app for Shopi
 == Changelog ==
 
 = 1.0.1 =
-* A plain WordPress plugin: its own Kautkata menu, works on any site, WooCommerce optional (its products are checked when it is there).
+* A plain WordPress plugin: its own Kautkata menu in wp-admin, for administrators, on any WordPress site.
+* WooCommerce is optional: when it is active, the scan also checks your products (pictures, alt text, descriptions, search titles, barcodes).
+* The dashboard speaks of your site, not your store, and the full report is paid on kautkata.com.
 
 = 1.0.0 =
 * First release: the Kautkata dashboard in wp-admin (18 checks, Check only this, history, score, compare), the full report on kautkata.com.

@@ -62,3 +62,6 @@ github.com/SiaBilly/kautkata-wordpress (this folder, split out with `git subtree
 
 Raise the patch version (`kautkata.php` header and `KAUTKATA_VERSION`, `readme.txt` Stable tag and changelog) with
 every release.
+
+Releases: in the public mirror, push a tag `v<version>`; `.github/workflows/release.yml` checks it against the plugin
+version, builds the zip and publishes a GitHub release with that version's changelog as notes.
