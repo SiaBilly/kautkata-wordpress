@@ -1,0 +1,198 @@
+# Copyright (C) 2026 SIA Billy
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kautkata 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kautkata\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-16T16:54:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: kautkata\n"
+
+#. Plugin Name of the plugin
+#: kautkata.php
+#: includes/class-kautkata-admin.php:53
+#: includes/class-kautkata-admin.php:55
+msgid "Kautkata"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: kautkata.php
+msgid "https://kautkata.com/integrations"
+msgstr ""
+
+#. Description of the plugin
+#: kautkata.php
+msgid "An independent technical inspection of your store, from the outside: email delivery, domain, speed, accessibility, security, cookies, search and AI visibility. Reads only, changes nothing."
+msgstr ""
+
+#. Author of the plugin
+#: kautkata.php
+msgid "SIA Billy"
+msgstr ""
+
+#. Author URI of the plugin
+#: kautkata.php
+msgid "https://kautkata.com"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:51
+#: includes/class-kautkata-admin.php:185
+msgid "Store inspection"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:66
+msgid "Inspect store"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:108
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:152
+msgid "Please tick the box to agree first."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:154
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:156
+msgid "kautkata.com could not use this site’s address. A scan needs a public domain name, not localhost or an IP address."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:159
+msgid "This store has had several scans today. Please try again tomorrow."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:161
+msgid "Could not reach kautkata.com from this server. Please try again in a few minutes."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:163
+msgid "Something went wrong on kautkata.com. Please try again in a few minutes."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:187
+msgid "Kautkata checks your store from the outside, the way customers, search engines, mail servers and AI assistants see it: email delivery, domain and DNS, speed, accessibility, security, cookies before consent, search and AI visibility. It reads only and changes nothing."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:194
+msgid "Your store is in “coming soon” mode, so a scan sees only the coming soon page. Launch the store first for a full inspection."
+msgstr ""
+
+#. translators: %s: the store's domain, e.g. example.com
+#: includes/class-kautkata-admin.php:222
+#, php-format
+msgid "Latest scan of %s"
+msgstr ""
+
+#. translators: %d: number of scans waiting before this one
+#: includes/class-kautkata-admin.php:235
+#, php-format
+msgid "In the queue, %d scan ahead."
+msgid_plural "In the queue, %d scans ahead."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of scans waiting before this one
+#: includes/class-kautkata-admin.php:235
+msgid "In the queue, next up."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:240
+msgid "Scanning your store now."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:247
+msgid "This summary is no longer online. Start a new scan below."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:250
+msgid "This scan could not be finished. You can try again below; if it keeps failing, please write to support@kautkata.com."
+msgstr ""
+
+#. translators: %d: minutes
+#: includes/class-kautkata-admin.php:265
+#, php-format
+msgid "Ready in about %d minute. This page updates by itself, and the link is also sent by email."
+msgid_plural "Ready in about %d minutes. This page updates by itself, and the link is also sent by email."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-kautkata-admin.php:267
+msgid "This page updates by itself, and the link is also sent by email."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:287
+msgid "problem"
+msgid_plural "problems"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-kautkata-admin.php:288
+msgid "worth a look"
+msgid_plural "worth a look"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-kautkata-admin.php:289
+msgid "in order"
+msgid_plural "in order"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-kautkata-admin.php:294
+msgid "The most important findings"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:303
+msgid "Open the summary"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:305
+msgid "Download PDF"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:308
+msgid "The summary shows where the problems are. The full report (€19, paid once on kautkata.com) explains every finding with the exact values and files to change, as a PDF for you or your developer, with one free recheck within 30 days."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:326
+msgid "Scan again"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:326
+msgid "Start a free scan"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:331
+msgid "Store"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:335
+msgid "Email for the link"
+msgstr ""
+
+#. translators: 1: terms URL, 2: privacy policy URL
+#: includes/class-kautkata-admin.php:346
+#, php-format
+msgid "Send this store’s address and this email to kautkata.com to scan the store. I agree to the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener\">terms</a> and to Kautkata emailing me about this summary and the full report (<a href=\"%2$s\" target=\"_blank\" rel=\"noopener\">privacy</a>)."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:361
+msgid "Start free scan"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:362
+msgid "Free. The summary takes a few minutes and stays online for 7 days. No account."
+msgstr ""
+
+#: includes/class-kautkata-admin.php:373
+msgid "Earlier scans"
+msgstr ""
