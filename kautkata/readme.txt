@@ -4,7 +4,7 @@ Tags: site audit, seo, accessibility, email deliverability, security
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ SIA "Billy" in Riga, Latvia, the same team that makes the Kautkata app for Shopi
 1. Connect your site from the Kautkata menu.
 
 == Changelog ==
+
+= 1.0.1 =
+* A plain WordPress plugin: its own Kautkata menu, works on any site, WooCommerce optional (its products are checked when it is there).
 
 = 1.0.0 =
 * First release: the Kautkata dashboard in wp-admin (18 checks, Check only this, history, score, compare), the full report on kautkata.com.
