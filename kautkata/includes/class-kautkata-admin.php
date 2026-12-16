@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Admin page under WooCommerce (or Tools, without WooCommerce).
+ * Its own top-level admin page.
  */
 class Kautkata_Admin {
 
@@ -27,12 +27,12 @@ class Kautkata_Admin {
 	}
 
 	/**
-	 * Who may use it: shop managers with WooCommerce, administrators without it.
+	 * Who may use it: administrators.
 	 *
 	 * @return string
 	 */
 	private static function capability() {
-		return class_exists( 'WooCommerce' ) ? 'manage_woocommerce' : 'manage_options';
+		return 'manage_options';
 	}
 
 	/**
@@ -41,29 +41,34 @@ class Kautkata_Admin {
 	 * @return string
 	 */
 	private static function url() {
-		return admin_url( ( class_exists( 'WooCommerce' ) ? 'admin.php' : 'tools.php' ) . '?page=' . self::SLUG );
+		return admin_url( 'admin.php?page=' . self::SLUG );
 	}
 
 	/**
 	 * Adds the page.
 	 */
 	public static function menu() {
-		$title = __( 'Store inspection', 'kautkata' );
-		if ( class_exists( 'WooCommerce' ) ) {
-			add_submenu_page( 'woocommerce', $title, __( 'Kautkata', 'kautkata' ), self::capability(), self::SLUG, array( __CLASS__, 'render' ) );
-		} else {
-			add_management_page( $title, __( 'Kautkata', 'kautkata' ), self::capability(), self::SLUG, array( __CLASS__, 'render' ) );
-		}
+		add_menu_page( __( 'Site inspection', 'kautkata' ), __( 'Kautkata', 'kautkata' ), self::capability(), self::SLUG, array( __CLASS__, 'render' ), self::icon(), 81 );
 	}
 
 	/**
-	 * "Inspect store" next to Deactivate.
+	 * The menu icon: the Kautkata mark as an SVG data URI, which wp-admin recolours to fit the colour scheme.
+	 *
+	 * @return string
+	 */
+	private static function icon() {
+		$svg = (string) file_get_contents( KAUTKATA_DIR . 'assets/mark.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of this plugin.
+		return 'data:image/svg+xml;base64,' . base64_encode( str_replace( '#0D3940', 'black', $svg ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- the data URI add_menu_page expects.
+	}
+
+	/**
+	 * "Inspect site" next to Deactivate.
 	 *
 	 * @param array $links Existing links.
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Inspect store', 'kautkata' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Inspect site', 'kautkata' ) . '</a>' );
 		return $links;
 	}
 
@@ -156,13 +161,13 @@ class Kautkata_Admin {
 		<div class="wrap kautkata<?php echo $site ? ' is-connected' : ''; ?>">
 			<h1 class="kautkata-title">
 				<img src="<?php echo esc_url( KAUTKATA_URL . 'assets/mark.svg' ); ?>" alt="" width="40" height="32">
-				<?php esc_html_e( 'Store inspection', 'kautkata' ); ?>
+				<?php esc_html_e( 'Site inspection', 'kautkata' ); ?>
 			</h1>
 			<?php if ( $error ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( self::error_text( $error ) ); ?></p></div>
 			<?php endif; ?>
-			<?php if ( 'yes' === get_option( 'woocommerce_coming_soon' ) ) : ?>
-				<div class="notice notice-warning inline"><p><?php esc_html_e( 'Your store is in “coming soon” mode, so a scan sees only the coming soon page. Launch the store first for a full inspection.', 'kautkata' ); ?></p></div>
+			<?php if ( class_exists( 'WooCommerce' ) && 'yes' === get_option( 'woocommerce_coming_soon' ) ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'Your site is in “coming soon” mode, so a scan sees only the coming soon page. Launch the site first for a full inspection.', 'kautkata' ); ?></p></div>
 			<?php endif; ?>
 			<?php
 			if ( $site ) {
@@ -203,14 +208,14 @@ class Kautkata_Admin {
 		$email = $user->user_email ? $user->user_email : get_option( 'admin_email' );
 		$host  = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 		?>
-		<p class="kautkata-lead"><?php esc_html_e( 'Kautkata checks your store from the outside, the way customers, search engines, mail servers and AI assistants see it: email delivery, domain and DNS, speed, accessibility, security, cookies before consent, search and AI visibility, in four groups. It reads only and changes nothing.', 'kautkata' ); ?></p>
+		<p class="kautkata-lead"><?php esc_html_e( 'Kautkata checks your site from the outside, the way visitors, search engines, mail servers and AI assistants see it: email delivery, domain and DNS, speed, accessibility, security, cookies before consent, search and AI visibility, in four groups. It reads only and changes nothing.', 'kautkata' ); ?></p>
 		<form class="kautkata-card" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<h2><?php esc_html_e( 'Connect your store', 'kautkata' ); ?></h2>
+			<h2><?php esc_html_e( 'Connect your site', 'kautkata' ); ?></h2>
 			<input type="hidden" name="action" value="kautkata_connect">
 			<?php wp_nonce_field( 'kautkata_connect' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Store', 'kautkata' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Site', 'kautkata' ); ?></th>
 					<td><code><?php echo esc_html( $host ); ?></code></td>
 				</tr>
 				<tr>
@@ -225,7 +230,7 @@ class Kautkata_Admin {
 					echo wp_kses(
 						sprintf(
 							/* translators: 1: terms URL, 2: privacy policy URL */
-							__( 'Send this store’s address and this email to Kautkata (kautkata.com) and show the Kautkata dashboard on this page. I agree to the <a href="%1$s" target="_blank" rel="noopener">terms</a> and to Kautkata emailing me about my reports (<a href="%2$s" target="_blank" rel="noopener">privacy</a>).', 'kautkata' ),
+							__( 'Send this site’s address and this email to Kautkata (kautkata.com) and show the Kautkata dashboard on this page. I agree to the <a href="%1$s" target="_blank" rel="noopener">terms</a> and to Kautkata emailing me about my reports (<a href="%2$s" target="_blank" rel="noopener">privacy</a>).', 'kautkata' ),
 							esc_url( Kautkata_API::site_url() . '/terms' ),
 							esc_url( Kautkata_API::site_url() . '/privacy' )
 						),

@@ -9,15 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T20:45:27+00:00\n"
+"POT-Creation-Date: 2026-12-16T21:41:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kautkata\n"
 
 #. Plugin Name of the plugin
 #: kautkata.php
-#: includes/class-kautkata-admin.php:53
-#: includes/class-kautkata-admin.php:55
+#: includes/class-kautkata-admin.php:51
 msgid "Kautkata"
 msgstr ""
 
@@ -28,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: kautkata.php
-msgid "The Kautkata dashboard in wp-admin: an independent technical inspection of your store from the outside (email delivery, domain, speed, accessibility, security, cookies, search and AI visibility). Reads only, changes nothing."
+msgid "The Kautkata dashboard in wp-admin: an independent technical inspection of your website from the outside (email delivery, domain, speed, accessibility, security, cookies, search and AI visibility). Reads only, changes nothing."
 msgstr ""
 
 #. Author of the plugin
@@ -42,91 +41,91 @@ msgid "https://kautkata.com"
 msgstr ""
 
 #: includes/class-kautkata-admin.php:51
-#: includes/class-kautkata-admin.php:159
-msgid "Store inspection"
+#: includes/class-kautkata-admin.php:164
+msgid "Site inspection"
 msgstr ""
 
-#: includes/class-kautkata-admin.php:66
-msgid "Inspect store"
+#: includes/class-kautkata-admin.php:71
+msgid "Inspect site"
 msgstr ""
 
-#: includes/class-kautkata-admin.php:87
-#: includes/class-kautkata-admin.php:112
+#: includes/class-kautkata-admin.php:92
+#: includes/class-kautkata-admin.php:117
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:129
+#: includes/class-kautkata-admin.php:134
 msgid "Please tick the box to agree first."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:131
+#: includes/class-kautkata-admin.php:136
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:133
+#: includes/class-kautkata-admin.php:138
 msgid "Kautkata could not use this site’s address. It needs a public domain name, not localhost or an IP address."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:135
+#: includes/class-kautkata-admin.php:140
 msgid "Kautkata could not reach this site to confirm the connection. The site must be public, and its REST API (/wp-json/) must not be blocked by a security plugin or firewall."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:137
+#: includes/class-kautkata-admin.php:142
 msgid "Too many tries for now. Please try again in an hour."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:139
+#: includes/class-kautkata-admin.php:144
 msgid "Could not reach kautkata.com from this server. Please try again in a few minutes."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:141
+#: includes/class-kautkata-admin.php:146
 msgid "Something went wrong on kautkata.com. Please try again in a few minutes."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:165
-msgid "Your store is in “coming soon” mode, so a scan sees only the coming soon page. Launch the store first for a full inspection."
+#: includes/class-kautkata-admin.php:170
+msgid "Your site is in “coming soon” mode, so a scan sees only the coming soon page. Launch the site first for a full inspection."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:185
+#: includes/class-kautkata-admin.php:190
 msgid "Kautkata dashboard"
 msgstr ""
 
 #. translators: %s: the site's domain, e.g. example.com
-#: includes/class-kautkata-admin.php:191
+#: includes/class-kautkata-admin.php:196
 #, php-format
 msgid "Connected to Kautkata as %s."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:193
+#: includes/class-kautkata-admin.php:198
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-kautkata-admin.php:206
-msgid "Kautkata checks your store from the outside, the way customers, search engines, mail servers and AI assistants see it: email delivery, domain and DNS, speed, accessibility, security, cookies before consent, search and AI visibility, in four groups. It reads only and changes nothing."
-msgstr ""
-
-#: includes/class-kautkata-admin.php:208
-msgid "Connect your store"
+#: includes/class-kautkata-admin.php:211
+msgid "Kautkata checks your site from the outside, the way visitors, search engines, mail servers and AI assistants see it: email delivery, domain and DNS, speed, accessibility, security, cookies before consent, search and AI visibility, in four groups. It reads only and changes nothing."
 msgstr ""
 
 #: includes/class-kautkata-admin.php:213
-msgid "Store"
+msgid "Connect your site"
 msgstr ""
 
-#: includes/class-kautkata-admin.php:217
+#: includes/class-kautkata-admin.php:218
+msgid "Site"
+msgstr ""
+
+#: includes/class-kautkata-admin.php:222
 msgid "Email for reports"
 msgstr ""
 
 #. translators: 1: terms URL, 2: privacy policy URL
-#: includes/class-kautkata-admin.php:228
+#: includes/class-kautkata-admin.php:233
 #, php-format
-msgid "Send this store’s address and this email to Kautkata (kautkata.com) and show the Kautkata dashboard on this page. I agree to the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener\">terms</a> and to Kautkata emailing me about my reports (<a href=\"%2$s\" target=\"_blank\" rel=\"noopener\">privacy</a>)."
+msgid "Send this site’s address and this email to Kautkata (kautkata.com) and show the Kautkata dashboard on this page. I agree to the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener\">terms</a> and to Kautkata emailing me about my reports (<a href=\"%2$s\" target=\"_blank\" rel=\"noopener\">privacy</a>)."
 msgstr ""
 
-#: includes/class-kautkata-admin.php:243
+#: includes/class-kautkata-admin.php:248
 msgid "Connect"
 msgstr ""
 
-#: includes/class-kautkata-admin.php:244
+#: includes/class-kautkata-admin.php:249
 msgid "Scans are free. The optional full report is paid once on kautkata.com. No account and no subscription."
 msgstr ""

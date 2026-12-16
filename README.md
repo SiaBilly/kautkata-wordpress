@@ -1,7 +1,7 @@
 # Kautkata for WordPress / WooCommerce
 
 The plugin `kautkata` for the WordPress.org plugin directory (submitted 2026-12-16, account `kautkata`). Its wp-admin page
-(**WooCommerce → Kautkata**, or **Tools → Kautkata** without WooCommerce) shows the Kautkata app's own dashboard in an
+(its own top-level **Kautkata** menu; a plain WordPress plugin, WooCommerce optional) shows the Kautkata app's own dashboard in an
 iframe, as the Wix app does: all 19 sections including the product catalog, "Check only this", history, score, compare, 49 languages. The plugin is only the
 connection; it has no UI of its own beyond the connect form.
 
