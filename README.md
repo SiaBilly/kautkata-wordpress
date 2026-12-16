@@ -1,21 +1,40 @@
 # Kautkata for WordPress / WooCommerce
 
-The plugin `kautkata` for the WordPress.org plugin directory. It starts a free scan of the store from wp-admin
-(**WooCommerce → Kautkata**, or **Tools → Kautkata** without WooCommerce) and shows the summary there. It is a thin front
-end for kautkata.com's public order API (`www/worker/orders.ts`): `POST /api/order` with `src: 'wordpress'` (stored as
-`orders.source = 'wordpress'`, so plugin users can be counted), then `GET /api/order/<id>` for the status. The full
-report is bought on kautkata.com's order page, as from the website. Nothing in the plugin reads orders or customers.
+The plugin `kautkata` for the WordPress.org plugin directory (submitted 2026-12-16, account `kautkata`). Its wp-admin page
+(**WooCommerce → Kautkata**, or **Tools → Kautkata** without WooCommerce) shows the Kautkata app's own dashboard in an
+iframe, as the Wix app does: 18 checks, "Check only this", history, score, compare, 49 languages. The plugin is only the
+connection; it has no UI of its own beyond the connect form.
 
-Why it exists (2026-12-16): the WooCommerce Marketplace application refuses products "in development"; a live plugin
-on WordPress.org with users is the way in. Woo Marketplace rules it already meets: PHP 7.4+, HPOS and block checkout
-compatibility declared (`kautkata.php`), works with the latest two WordPress and WooCommerce majors.
+## How it fits together
+
+| Part | Where |
+|---|---|
+| Plugin: connect form, iframe, verify callback | `kautkata/includes/` |
+| Site registry, token check, full-report checkout | kautkata.com Worker, `www/worker/wordpress.ts` (`/api/wordpress/{connect,state,buy}`), KV `wp:site:<id>` |
+| Dashboard | the Shopify app's dashboard at `https://app.kautkata.com/wordpress` (`shopify/app/routes/wordpress.tsx`, `lib/wordpress.server.ts`), scans keyed `wp:<site>`, wp-admin look `.kk-wp` in `app/styles/scan.css` |
+| Full reports | ordinary kautkata.com orders, `source = 'wordpress'`, `ref = 'wp:<site>:<order id>'`, paid by Stripe in a new tab |
+
+1. **Connect** (once): the plugin makes a random site id (32 hex) and secret (64 hex), and posts them with the home URL,
+   the admin URL and the email to `/api/wordpress/connect`. The Worker calls the site back at
+   `<home>/?rest_route=/kautkata/v1/verify&nonce=…`; the plugin answers only during the 5 minutes after Connect, with
+   `HMAC(secret, "verify:<nonce>")`. Only then is the site kept, so nobody can attach someone else's domain.
+2. **Open**: on every page load the plugin signs `token = <site>.<exp>.HMAC(secret, "open:<site>.<exp>")` (12 hours) and
+   frames `app.kautkata.com/wordpress?wp=<token>&locale=<user locale>`. The app asks the Worker for the site behind the
+   token and sends `frame-ancestors` for that site's own origins only.
+3. **Buy**: the dashboard's full-report button asks `/api/wordpress/buy`, which opens Stripe Checkout (€19, the free
+   recheck as on the website).
+
+Local test (2026-12-16): WordPress 7.2 + WooCommerce 11.3 on `php -S` (needs `PHP_CLI_SERVER_WORKERS>1`, since the
+connect callback comes back while the plugin waits), `wrangler dev` for the Worker, `npm run start` for the app, with
+`KAUTKATA_SITE_URL` / `KAUTKATA_APP_URL` set in wp-config.php and `KAUTKATA_SITE` for the app.
 
 ## Layout
 
 - `kautkata/`: the plugin exactly as it ships (zip this folder, or commit it to SVN `trunk/`).
 - `kautkata/readme.txt`: the directory page. Keep `Stable tag` equal to `Version` in `kautkata.php`.
-- `.wordpress-org/`: icon, screenshots (and later the banner) for SVN `assets/`, not in the zip.
-- `kautkata/languages/kautkata.pot`: strings for translate.wordpress.org.
+- `.wordpress-org/`: icon and screenshots for SVN `assets/`, not in the zip.
+- `kautkata/languages/kautkata.pot`: the connect page's strings for translate.wordpress.org. The dashboard itself is
+  translated with the app (`shopify/app/i18n/`).
 
 ## Checks
 
@@ -25,11 +44,3 @@ phpcs --standard=WordPress,PHPCompatibilityWP --runtime-set testVersion 7.4- --r
 wp i18n make-pot kautkata kautkata/languages/kautkata.pot --slug=kautkata --exclude=languages
 ./build.sh   # dist/kautkata-<version>.zip
 ```
-
-Texts that repeat kautkata.com's offer (€19, 7 days, 30 days) are written in the plugin; change them with
-`www/src/data/offer.ts`.
-
-## Languages
-
-English in the plugin. Translations come from translate.wordpress.org once the plugin is live (language packs);
-bundling our own 48 languages here is a later step.

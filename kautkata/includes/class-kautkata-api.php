@@ -1,6 +1,6 @@
 <?php
 /**
- * The kautkata.com order API: the same endpoints the order form on kautkata.com uses.
+ * The link to Kautkata: registering the site with kautkata.com, and the signed address of the dashboard.
  *
  * @package Kautkata
  */
@@ -8,96 +8,81 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Talks to https://kautkata.com/api/order. Nothing is sent until the admin starts a scan.
+ * Nothing is sent to Kautkata until an administrator presses Connect.
  */
 class Kautkata_API {
 
-	const BASE = 'https://kautkata.com';
+	const OPTION = 'kautkata_site';
+
+	/** How long kautkata.com may call back to confirm a connect, in seconds. */
+	const VERIFY_WINDOW = 300;
+
+	/** How long one opening of the dashboard stays signed in, in seconds. */
+	const TOKEN_LIFE = 43200;
 
 	/**
-	 * Orders a free summary of the store.
+	 * Kautkata's website, where the site is registered and the full report is bought.
 	 *
-	 * @param string $domain The store's host name.
-	 * @param string $email  Where the summary's link is mailed.
-	 * @return string|WP_Error The order id.
+	 * @return string
 	 */
-	public static function order_summary( $domain, $email ) {
+	public static function site_url() {
+		return defined( 'KAUTKATA_SITE_URL' ) ? untrailingslashit( KAUTKATA_SITE_URL ) : 'https://kautkata.com';
+	}
+
+	/**
+	 * The Kautkata app, whose dashboard the plugin's page shows.
+	 *
+	 * @return string
+	 */
+	public static function app_url() {
+		return defined( 'KAUTKATA_APP_URL' ) ? untrailingslashit( KAUTKATA_APP_URL ) : 'https://app.kautkata.com';
+	}
+
+	/**
+	 * This site's id and secret, once connected.
+	 *
+	 * @return array|null With id, secret, domain.
+	 */
+	public static function site() {
+		$site = get_option( self::OPTION );
+		return is_array( $site ) && isset( $site['id'], $site['secret'] ) && ! empty( $site['connected'] ) ? $site : null;
+	}
+
+	/**
+	 * Registers this site with kautkata.com. kautkata.com calls the site back (rest_verify) to make sure the request
+	 * came from the site itself, so nobody can attach someone else's domain.
+	 *
+	 * @param string $email Where Kautkata mails the links to reports.
+	 * @return true|WP_Error
+	 */
+	public static function connect( $email ) {
+		$site = array(
+			'id'        => bin2hex( random_bytes( 16 ) ),
+			'secret'    => bin2hex( random_bytes( 32 ) ),
+			'connected' => false,
+		);
+		update_option( self::OPTION, $site, false );
+		set_transient( 'kautkata_verify', $site['id'], self::VERIFY_WINDOW );
+
 		$response = wp_remote_post(
-			self::BASE . '/api/order',
+			self::site_url() . '/api/wordpress/connect',
 			array(
-				'timeout' => 20,
+				'timeout' => 30,
 				'headers' => array( 'Content-Type' => 'application/json' ),
 				'body'    => wp_json_encode(
 					array(
-						'd'     => $domain,
-						'email' => $email,
-						'kind'  => 'summary',
-						'agree' => true,
-						'src'   => 'wordpress',
+						'site'   => $site['id'],
+						'secret' => $site['secret'],
+						'home'   => home_url( '/' ),
+						'admin'  => admin_url(),
+						'email'  => $email,
+						'agree'  => true,
 					)
 				),
 			)
 		);
-		$data     = self::decode( $response );
-		if ( is_wp_error( $data ) ) {
-			return $data;
-		}
-		if ( empty( $data['id'] ) || ! self::is_id( $data['id'] ) ) {
-			return new WP_Error( 'kautkata_server', '' );
-		}
-		return $data['id'];
-	}
+		delete_transient( 'kautkata_verify' );
 
-	/**
-	 * The status of an order: queued, running, ready, expired or failed, with its counts and top findings when ready.
-	 *
-	 * @param string $id Order id.
-	 * @return array|WP_Error
-	 */
-	public static function status( $id ) {
-		if ( ! self::is_id( $id ) ) {
-			return new WP_Error( 'kautkata_none', '' );
-		}
-		return self::decode( wp_remote_get( self::BASE . '/api/order/' . rawurlencode( $id ), array( 'timeout' => 15 ) ) );
-	}
-
-	/**
-	 * The order's page on kautkata.com: the summary, its PDF, and the full report.
-	 *
-	 * @param string $id Order id.
-	 * @return string
-	 */
-	public static function page_url( $id ) {
-		return self::BASE . '/order/' . rawurlencode( $id );
-	}
-
-	/**
-	 * The summary's PDF.
-	 *
-	 * @param string $id Order id.
-	 * @return string
-	 */
-	public static function pdf_url( $id ) {
-		return self::BASE . '/api/order/' . rawurlencode( $id ) . '.pdf';
-	}
-
-	/**
-	 * Order ids are 20 to 40 letters, digits, - and _.
-	 *
-	 * @param mixed $id Value to test.
-	 * @return bool
-	 */
-	public static function is_id( $id ) {
-		return is_string( $id ) && 1 === preg_match( '/^[A-Za-z0-9_-]{20,40}$/', $id );
-	}
-
-	/**
-	 * A JSON answer as an array; the API's own error code (address, email, too_many, too_many_store, none) as a WP_Error.
-	 *
-	 * @param array|WP_Error $response From wp_remote_*.
-	 * @return array|WP_Error
-	 */
-	private static function decode( $response ) {
 		if ( is_wp_error( $response ) ) {
 			return new WP_Error( 'kautkata_network', $response->get_error_message() );
 		}
@@ -105,9 +90,81 @@ class Kautkata_API {
 		if ( ! is_array( $data ) ) {
 			return new WP_Error( 'kautkata_server', '' );
 		}
-		if ( isset( $data['error'] ) ) {
-			return new WP_Error( 'kautkata_' . sanitize_key( $data['error'] ), '' );
+		if ( empty( $data['ok'] ) ) {
+			return new WP_Error( 'kautkata_' . sanitize_key( isset( $data['error'] ) ? $data['error'] : 'server' ), '' );
 		}
-		return $data;
+		$site['connected'] = true;
+		$site['domain']    = isset( $data['domain'] ) ? sanitize_text_field( $data['domain'] ) : '';
+		update_option( self::OPTION, $site, false );
+		return true;
+	}
+
+	/**
+	 * Forgets the connection here. Scans already made stay on Kautkata, under the old site id.
+	 */
+	public static function disconnect() {
+		delete_option( self::OPTION );
+	}
+
+	/**
+	 * The REST route kautkata.com calls back while a connect is under way.
+	 */
+	public static function register_routes() {
+		register_rest_route(
+			'kautkata/v1',
+			'/verify',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'rest_verify' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'nonce' => array(
+						'type'              => 'string',
+						'required'          => true,
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Proves to kautkata.com that this site holds the secret it was sent: answers only during a connect, and signs a
+	 * message that can never be mistaken for a dashboard token.
+	 *
+	 * @param WP_REST_Request $request The callback.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function rest_verify( $request ) {
+		$pending = get_transient( 'kautkata_verify' );
+		$site    = get_option( self::OPTION );
+		$nonce   = (string) $request->get_param( 'nonce' );
+		if ( ! $pending || ! is_array( $site ) || ! isset( $site['id'], $site['secret'] ) || $pending !== $site['id'] || ! preg_match( '/^[A-Za-z0-9_-]{20,40}$/', $nonce ) ) {
+			return new WP_Error( 'kautkata_not_connecting', 'Not connecting.', array( 'status' => 404 ) );
+		}
+		return rest_ensure_response(
+			array(
+				'site' => $site['id'],
+				'sig'  => hash_hmac( 'sha256', 'verify:' . $nonce, $site['secret'] ),
+			)
+		);
+	}
+
+	/**
+	 * The dashboard's address for this page load: a token kautkata.com checks, good for TOKEN_LIFE seconds.
+	 *
+	 * @param array $site From site().
+	 * @return string
+	 */
+	public static function dashboard_url( $site ) {
+		$exp   = time() + self::TOKEN_LIFE;
+		$token = $site['id'] . '.' . $exp . '.' . hash_hmac( 'sha256', 'open:' . $site['id'] . '.' . $exp, $site['secret'] );
+		return add_query_arg(
+			array(
+				'wp'     => $token,
+				'locale' => get_user_locale(),
+			),
+			self::app_url() . '/wordpress'
+		);
 	}
 }

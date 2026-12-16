@@ -2,15 +2,6 @@
 .kautkata-title { display: flex; align-items: center; gap: 12px; }
 .kautkata-lead { max-width: 46em; font-size: 14px; }
 .kautkata-card { background: #fff; border: 1px solid #c3c4c7; border-top: 4px solid #85CED1; padding: 4px 20px 12px; margin: 16px 0; max-width: 52em; }
-.kautkata-state { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #0D3940; }
-.kautkata-state .spinner { float: none; margin: 0; }
-.kautkata-counts { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
-.kautkata-counts li { margin: 0; padding: 8px 14px; background: #F3FAFA; border-inline-start: 4px solid #85CED1; }
-.kautkata-counts strong { font-size: 20px; color: #0D3940; }
-.kautkata-counts .is-problem { border-inline-start-color: #d63638; }
-.kautkata-counts .is-warn { border-inline-start-color: #dba617; }
-.kautkata-counts .is-ok { border-inline-start-color: #00a32a; }
-.kautkata-top li { padding-inline-start: 10px; border-inline-start: 3px solid #dba617; }
-.kautkata-top li.is-problem { border-inline-start-color: #d63638; }
-.kautkata-top small { color: #646970; }
-.kautkata-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The dashboard fills the page below the title; it scrolls inside. */
+.kautkata-frame { display: block; width: 100%; height: calc(100vh - 160px); min-height: 600px; margin-top: 12px; border: 1px solid #c3c4c7; background: #f0f0f1; }
+.kautkata-foot { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #646970; }

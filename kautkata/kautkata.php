@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Kautkata
  * Plugin URI:        https://kautkata.com/integrations
- * Description:       An independent technical inspection of your store, from the outside: email delivery, domain, speed, accessibility, security, cookies, search and AI visibility. Reads only, changes nothing.
+ * Description:       The Kautkata dashboard in wp-admin: an independent technical inspection of your store from the outside (email delivery, domain, speed, accessibility, security, cookies, search and AI visibility). Reads only, changes nothing.
  * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
