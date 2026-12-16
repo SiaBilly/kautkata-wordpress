@@ -26,6 +26,7 @@ define( 'KAUTKATA_URL', plugin_dir_url( __FILE__ ) );
 
 require_once KAUTKATA_DIR . 'includes/class-kautkata-api.php';
 require_once KAUTKATA_DIR . 'includes/class-kautkata-admin.php';
+require_once KAUTKATA_DIR . 'includes/class-kautkata-catalog.php';
 
 // The plugin never reads or writes orders, so it works with WooCommerce's order tables (HPOS) and the block checkout.
 add_action(
@@ -39,3 +40,4 @@ add_action(
 );
 
 Kautkata_Admin::init();
+Kautkata_Catalog::init();

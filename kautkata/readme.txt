@@ -24,6 +24,7 @@ Kautkata checks your store the way customers, search engines, mail servers and A
 
 Connect your store once from **WooCommerce → Kautkata** (or **Tools → Kautkata** on a site without WooCommerce). The Kautkata dashboard then opens right there, the same one store owners use on other platforms:
 
+* **Your product catalog**: products without pictures, pictures without alt text, thin descriptions, search titles and descriptions that are missing or too long, variants without a barcode (GTIN/EAN/UPC).
 * **Every check in four groups**: does it reach people, can people use it, can people trust it, can people and machines find it.
 * **Every finding explained**: what it is, why it matters and how to fix it.
 * **Check only this**: re-run one section after a fix, free.
@@ -44,7 +45,8 @@ This plugin connects to Kautkata, the inspection service it is a front end for. 
 
 * **When:** only after an administrator or shop manager presses "Connect" on the plugin's page, having ticked the box that agrees to it. From then on, the plugin's page shows the Kautkata dashboard in a frame.
 * **What is sent when connecting:** the site's address and its wp-admin address, the email address entered on the form, and a random site id and key the plugin makes for this connection. Kautkata then calls the site back once at `/?rest_route=/kautkata/v1/verify` to confirm the request came from the site itself.
-* **What is sent when the page opens:** the site id, a signed token that expires after 12 hours, and your wp-admin language. Nothing about customers, orders or products is sent.
+* **What is sent when the page opens:** the site id, a signed token that expires after 12 hours, and your wp-admin language. Nothing about customers or orders is ever sent.
+* **What Kautkata reads during a scan:** your published products, from `/?rest_route=/kautkata/v1/catalog`, which answers only requests signed with this site's key and valid for 15 minutes: for each product its name, slug, word count of the description, how many pictures it has and how many lack alt text, its variants and how many lack a barcode, and the search title and description set in Yoast SEO, Rank Math or SEOPress.
 * **What Kautkata does with it:** scans the public website at that domain from the outside, like a visitor would, when you ask it to; keeps the results so the dashboard can show history; and mails links to full reports to that address.
 * **Where:** `https://kautkata.com/api/wordpress/…` (connecting), `https://app.kautkata.com/wordpress` (the dashboard), and `https://kautkata.com/order/…` (full reports and their payment by Stripe).
 
