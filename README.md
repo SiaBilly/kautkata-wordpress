@@ -1,4 +1,4 @@
-# Kautkata for WordPress / WooCommerce
+# Kautkata for WordPress
 
 The plugin `kautkata` for the WordPress.org plugin directory (submitted 2026-12-16, account `kautkata`). Its wp-admin page
 (its own top-level **Kautkata** menu; a plain WordPress plugin, WooCommerce optional) shows the Kautkata app's own dashboard in an
@@ -44,8 +44,21 @@ connect callback comes back while the plugin waits), `wrangler dev` for the Work
 ## Checks
 
 ```bash
-# WordPress coding standards + PHP 7.4 compatibility (composer: wp-coding-standards/wpcs, phpcompatibility/phpcompatibility-wp)
-phpcs --standard=WordPress,PHPCompatibilityWP --runtime-set testVersion 7.4- --runtime-set text_domain kautkata --extensions=php kautkata
+composer install   # development tools only; the plugin has no dependencies
+composer lint      # WordPress coding standards + PHP 7.4 compatibility (phpcs.xml.dist)
+composer test      # PHPUnit on WordPress' own test suite (needs a MySQL/MariaDB database, see tests/wp-tests-config.php)
 wp i18n make-pot kautkata kautkata/languages/kautkata.pot --slug=kautkata --exclude=languages
-./build.sh   # dist/kautkata-<version>.zip
+./build.sh         # dist/kautkata-<version>.zip
 ```
+
+The tests (`tests/*-test.php`) cover connecting (what is sent, errors, a new key every time), the verify callback (only
+during a connect, only well-formed nonces), the dashboard token, who may read the catalog (signature, purpose, expiry)
+and the admin page (menu, connect form, dashboard frame, who sees it). The database settings come from the
+`WP_TESTS_DB_*` variables; the test database is emptied on every run.
+
+CI (`.github/workflows/ci.yml`) runs lint and tests on PHP 7.4 and 8.3 and builds the zip; Dependabot
+(`.github/dependabot.yml`) updates the Composer tools and the actions weekly. Both run in the public mirror,
+github.com/SiaBilly/kautkata-wordpress (this folder, split out with `git subtree split --prefix=wordpress`).
+
+Raise the patch version (`kautkata.php` header and `KAUTKATA_VERSION`, `readme.txt` Stable tag and changelog) with
+every release.

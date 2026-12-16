@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="Kautkata">
+	<description>WordPress coding standards and PHP 7.4+ compatibility for the plugin.</description>
+	<file>./kautkata</file>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.7"/>
+	<rule ref="WordPress">
+		<properties>
+			<property name="text_domain" type="array"><element value="kautkata"/></property>
+		</properties>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

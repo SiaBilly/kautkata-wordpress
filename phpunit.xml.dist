@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<phpunit
+	bootstrap="tests/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+	beStrictAboutOutputDuringTests="false"
+	>
+	<testsuites>
+		<testsuite name="kautkata">
+			<directory suffix="-test.php">./tests/</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>
