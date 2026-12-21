@@ -1,6 +1,6 @@
 <?php
 /**
- * The Kautkata page in wp-admin: connect the site once, then the Kautkata dashboard itself.
+ * The Kautkata page in wp-admin: connect the site once, then the Kautkata dashboard.
  *
  * @package Kautkata
  */
@@ -82,6 +82,10 @@ class Kautkata_Admin {
 			return;
 		}
 		wp_enqueue_style( 'kautkata-admin', KAUTKATA_URL . 'assets/admin.css', array(), KAUTKATA_VERSION );
+		if ( Kautkata_API::site() ) {
+			wp_enqueue_style( 'kautkata-dashboard', KAUTKATA_URL . 'assets/dashboard/dashboard.css', array(), KAUTKATA_VERSION );
+			wp_enqueue_script_module( 'kautkata-dashboard', KAUTKATA_URL . 'assets/dashboard/dashboard.js', array(), KAUTKATA_VERSION );
+		}
 	}
 
 	/**
@@ -128,7 +132,7 @@ class Kautkata_Admin {
 	 * @param string $code Error code.
 	 * @return string
 	 */
-	private static function error_text( $code ) {
+	public static function error_text( $code ) {
 		switch ( $code ) {
 			case 'agree':
 				return __( 'Please tick the box to agree first.', 'kautkata' );
@@ -142,6 +146,8 @@ class Kautkata_Admin {
 				return __( 'Too many tries for now. Please try again in an hour.', 'kautkata' );
 			case 'network':
 				return __( 'Could not reach kautkata.com from this server. Please try again in a few minutes.', 'kautkata' );
+			case 'token':
+				return __( 'Kautkata no longer knows this site. Disconnect below and connect again.', 'kautkata' );
 			default:
 				return __( 'Something went wrong on kautkata.com. Please try again in a few minutes.', 'kautkata' );
 		}
@@ -159,10 +165,12 @@ class Kautkata_Admin {
 		$error = isset( $_GET['kautkata_error'] ) ? sanitize_key( wp_unslash( $_GET['kautkata_error'] ) ) : '';
 		?>
 		<div class="wrap kautkata<?php echo $site ? ' is-connected' : ''; ?>">
-			<h1 class="kautkata-title">
-				<img src="<?php echo esc_url( KAUTKATA_URL . 'assets/mark.svg' ); ?>" alt="" width="40" height="32">
-				<?php esc_html_e( 'Site inspection', 'kautkata' ); ?>
-			</h1>
+			<?php if ( ! $site ) : // Once connected, the dashboard's own heading is the page's. ?>
+				<h1 class="kautkata-title">
+					<img src="<?php echo esc_url( KAUTKATA_URL . 'assets/mark.svg' ); ?>" alt="" width="40" height="32">
+					<?php esc_html_e( 'Site inspection', 'kautkata' ); ?>
+				</h1>
+			<?php endif; ?>
 			<?php if ( $error ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( self::error_text( $error ) ); ?></p></div>
 			<?php endif; ?>
@@ -181,13 +189,19 @@ class Kautkata_Admin {
 	}
 
 	/**
-	 * The Kautkata dashboard, framed from app.kautkata.com, and the way to disconnect.
+	 * The Kautkata dashboard, drawn here by assets/dashboard/dashboard.js from this site's REST route
+	 * (Kautkata_Dashboard), and the way to disconnect.
 	 *
 	 * @param array $site The connected site.
 	 */
 	private static function render_dashboard( $site ) {
 		?>
-		<iframe class="kautkata-frame" src="<?php echo esc_url( Kautkata_API::dashboard_url( $site ) ); ?>" title="<?php esc_attr_e( 'Kautkata dashboard', 'kautkata' ); ?>"></iframe>
+		<div id="kautkata-app"
+			data-api="<?php echo esc_url( rest_url( 'kautkata/v1/app' ) ); ?>"
+			data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
+			data-locale="<?php echo esc_attr( get_user_locale() ); ?>"
+			data-error="<?php echo esc_attr( self::error_text( 'server' ) ); ?>"></div>
+		<noscript><div class="notice notice-warning inline"><p><?php esc_html_e( 'The Kautkata dashboard needs JavaScript.', 'kautkata' ); ?></p></div></noscript>
 		<form class="kautkata-foot" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="kautkata_disconnect">
 			<?php wp_nonce_field( 'kautkata_disconnect' ); ?>
@@ -230,7 +244,7 @@ class Kautkata_Admin {
 					echo wp_kses(
 						sprintf(
 							/* translators: 1: terms URL, 2: privacy policy URL */
-							__( 'Send this site’s address and this email to Kautkata (kautkata.com) and show the Kautkata dashboard on this page. I agree to the <a href="%1$s" target="_blank" rel="noopener">terms</a> and to Kautkata emailing me about my reports (<a href="%2$s" target="_blank" rel="noopener">privacy</a>).', 'kautkata' ),
+							__( 'Send this site’s address and this email to Kautkata (kautkata.com) and show what Kautkata finds on this page. I agree to the <a href="%1$s" target="_blank" rel="noopener">terms</a> and to Kautkata emailing me about my reports (<a href="%2$s" target="_blank" rel="noopener">privacy</a>).', 'kautkata' ),
 							esc_url( Kautkata_API::site_url() . '/terms' ),
 							esc_url( Kautkata_API::site_url() . '/privacy' )
 						),

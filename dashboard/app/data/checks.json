@@ -1,0 +1,966 @@
+{
+  "groups": [
+    {
+      "id": "reach",
+      "title": "Does it reach people?"
+    },
+    {
+      "id": "use",
+      "title": "Can people use it?"
+    },
+    {
+      "id": "trust",
+      "title": "Can people trust it?"
+    },
+    {
+      "id": "find",
+      "title": "Can people and machines find it?"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "redirects",
+      "group": "reach",
+      "title": "Address and redirects",
+      "short": "All four ways to type your address should land in one place, encrypted."
+    },
+    {
+      "slug": "https",
+      "group": "reach",
+      "title": "HTTPS and certificate",
+      "short": "A certificate browsers trust, on every address, with old protocols switched off."
+    },
+    {
+      "slug": "dns",
+      "group": "reach",
+      "title": "Domain and DNS",
+      "short": "The address book behind your domain: name servers, DNSSEC, CAA, IPv6 and forgotten subdomains."
+    },
+    {
+      "slug": "hosting",
+      "group": "reach",
+      "title": "Hosting and network",
+      "short": "Where the store physically lives and whether its network routes are signed."
+    },
+    {
+      "slug": "email",
+      "group": "reach",
+      "title": "Email",
+      "short": "Whether your order emails reach the inbox, as SPF, DKIM and DMARC decide."
+    },
+    {
+      "slug": "speed",
+      "group": "use",
+      "title": "Speed",
+      "short": "How fast the store loads on a mid-range phone and on a desktop, with the fixes ranked."
+    },
+    {
+      "slug": "accessibility",
+      "group": "use",
+      "title": "Accessibility",
+      "short": "Whether people with a screen reader, a keyboard or poor eyesight can shop."
+    },
+    {
+      "slug": "best-practices",
+      "group": "use",
+      "title": "Good practice",
+      "short": "Console errors, phone viewport, icons and pages that are blank without JavaScript."
+    },
+    {
+      "slug": "broken-links",
+      "group": "use",
+      "title": "Links on your home page",
+      "short": "Every link on the home page opened, to find the dead ends."
+    },
+    {
+      "slug": "security-headers",
+      "group": "trust",
+      "title": "Security headers and cookie flags",
+      "short": "The instructions your server gives every browser, and what they leave open."
+    },
+    {
+      "slug": "privacy",
+      "group": "trust",
+      "title": "Privacy and cookies",
+      "short": "What your store does before a visitor has chosen anything."
+    },
+    {
+      "slug": "business-details",
+      "group": "trust",
+      "title": "Who is behind the store",
+      "short": "Company name, registration number, address and email, where people can find them."
+    },
+    {
+      "slug": "selling-online",
+      "group": "trust",
+      "title": "Selling online",
+      "short": "What a buyer must be able to find before paying: delivery, payment, withdrawal, disputes."
+    },
+    {
+      "slug": "search-engines",
+      "group": "find",
+      "title": "Search engines",
+      "short": "The basics Google and Bing read on your home page and a sample of other pages. Not an SEO report."
+    },
+    {
+      "slug": "catalog",
+      "group": "find",
+      "title": "Product catalog",
+      "short": "Every product in the store: pictures, alt text, descriptions, search titles and barcodes."
+    },
+    {
+      "slug": "social-sharing",
+      "group": "find",
+      "title": "Sharing and social networks",
+      "short": "How your link looks in WhatsApp, Facebook, Slack and LinkedIn."
+    },
+    {
+      "slug": "standard-files",
+      "group": "find",
+      "title": "Standard files",
+      "short": "The small files machines look for (robots.txt, sitemap, llms.txt and more): which you have, which you need."
+    },
+    {
+      "slug": "ai",
+      "group": "find",
+      "title": "AI and robots",
+      "short": "Whether AI tools can read your store, and what Claude says about it."
+    },
+    {
+      "slug": "backlinks",
+      "group": "find",
+      "title": "Links from the web",
+      "short": "Who links to you, which links matter most, and where you sit on the web."
+    }
+  ],
+  "tips": [
+    {
+      "section": "redirects",
+      "item": "one-destination",
+      "name": "One destination for all addresses",
+      "text": "If the addresses lead to different places, some visitors land on an old page, an error or a different copy of your store. Search engines may also treat the copies as separate sites and split your ranking between them."
+    },
+    {
+      "section": "redirects",
+      "item": "http-to-https",
+      "name": "HTTP to HTTPS redirect",
+      "text": "On plain http, anything a visitor sees or types can be read or changed by someone on the same network, such as public Wi-Fi. Browsers mark http pages as not secure, which puts off shoppers."
+    },
+    {
+      "section": "redirects",
+      "item": "permanent-redirects",
+      "name": "Permanent redirects",
+      "text": "A temporary redirect tells search engines the old address may come back, so they may keep it and not pass its value to your main address. Browsers also do not remember temporary redirects, so they ask again on every visit."
+    },
+    {
+      "section": "redirects",
+      "item": "redirect-chain",
+      "name": "Redirect chain length",
+      "text": "Each hop is another round trip to the server before the page starts loading. On a phone with a weak signal this adds noticeable delay. Long chains also make it harder for search engines to follow your address."
+    },
+    {
+      "section": "redirects",
+      "item": "soft-404",
+      "name": "Correct 404 for missing pages",
+      "text": "If missing pages answer 200, search engines may treat empty or error pages as real ones and index them. That wastes their attention on pages that have nothing to offer and can push real pages down."
+    },
+    {
+      "section": "redirects",
+      "item": "http2-http3",
+      "name": "HTTP/2 and HTTP/3",
+      "text": "With HTTP/1.1 the browser has to queue requests or open several connections, which slows down pages with many images and scripts. HTTP/3 helps most on mobile connections that drop and recover."
+    },
+    {
+      "section": "redirects",
+      "item": "server-response-time",
+      "name": "Server response time",
+      "text": "Nothing on the page can start loading until the server answers. A slow first answer delays every visit, and visitors notice it once it goes above about half a second."
+    },
+    {
+      "section": "https",
+      "item": "trusted-certificate",
+      "name": "Trusted certificate",
+      "text": "When a browser does not trust the certificate, it shows a full-page security warning instead of your store. Almost every visitor will leave at that point, and many cannot continue at all."
+    },
+    {
+      "section": "https",
+      "item": "days-left",
+      "name": "Certificate expiry",
+      "text": "An expired certificate puts a security warning in front of your store, just like an untrusted one. It often happens when automatic renewal quietly stopped working, for example after a DNS change."
+    },
+    {
+      "section": "https",
+      "item": "issuer-key",
+      "name": "Certificate issuer and key",
+      "text": "Knowing the issuer tells you who renews the certificate and where to look when something goes wrong. It also helps you write a correct CAA record, which lists the authorities allowed to issue for your domain."
+    },
+    {
+      "section": "https",
+      "item": "every-address",
+      "name": "Certificate on every address",
+      "text": "A visitor who types the other form of your address, or follows an old link, sees a security warning before any redirect can happen. The redirect only works after the encrypted connection succeeds."
+    },
+    {
+      "section": "https",
+      "item": "tls-13",
+      "name": "TLS 1.3",
+      "text": "Without TLS 1.3, every new visitor waits for an extra round trip before the page starts loading. Servers without it are also often running older software in general."
+    },
+    {
+      "section": "https",
+      "item": "old-tls-off",
+      "name": "Old TLS versions switched off",
+      "text": "Old protocol versions have known weaknesses. Security scanners and payment-related checks flag them. Since no current browser needs them, leaving them on is only risk."
+    },
+    {
+      "section": "https",
+      "item": "ocsp-stapling",
+      "name": "OCSP stapling",
+      "text": "Stapling can save a little time on new connections. Some certificate authorities no longer provide OCSP at all, so a missing staple is often expected."
+    },
+    {
+      "section": "https",
+      "item": "hsts",
+      "name": "HSTS and preload",
+      "text": "Without HSTS, a visitor who types your address without https makes the first request over plain http, where it can be intercepted before the redirect. HSTS removes that step on later visits."
+    },
+    {
+      "section": "dns",
+      "item": "name-servers",
+      "name": "Name servers",
+      "text": "If your only name server goes down, your store and your email cannot be found, even if the servers behind them are fine. Several name servers spread the risk."
+    },
+    {
+      "section": "dns",
+      "item": "dnssec",
+      "name": "DNSSEC",
+      "text": "Without DNSSEC, forged DNS answers are harder to detect, so traffic meant for your store or mail could be sent elsewhere. A broken signature is worse than none: resolvers that check it will refuse to resolve your domain."
+    },
+    {
+      "section": "dns",
+      "item": "caa",
+      "name": "CAA record",
+      "text": "Without CAA, any certificate authority may issue a certificate for your domain if someone passes its checks. A CAA record narrows that down to the ones you actually use."
+    },
+    {
+      "section": "dns",
+      "item": "ipv6",
+      "name": "IPv6",
+      "text": "Some mobile networks already run on IPv6. Visitors on them still reach an IPv4-only site, but through translation equipment run by the network, which adds a step."
+    },
+    {
+      "section": "dns",
+      "item": "ns-ipv6",
+      "name": "Name servers on IPv6",
+      "text": "This is part of making your domain fully reachable on modern networks. It is in your DNS provider’s hands, not usually yours."
+    },
+    {
+      "section": "dns",
+      "item": "first-certificate",
+      "name": "First public certificate",
+      "text": "The age of a domain is one of the signals people and services use to judge whether a store is established. The logs are also where you can see every certificate ever issued for your name."
+    },
+    {
+      "section": "dns",
+      "item": "forgotten-subdomains",
+      "name": "Forgotten subdomains",
+      "text": "Someone who claims the abandoned address can show their own page under your name: a fake sale or a fake login that customers have every reason to trust. Search engines see it as your site too."
+    },
+    {
+      "section": "dns",
+      "item": "registration-expiry",
+      "name": "Domain registration",
+      "text": "When a registration lapses, the store and every email address on the domain stop working at once, often because the card on file expired. Lapsed domains are also bought up by others."
+    },
+    {
+      "section": "dns",
+      "item": "internet-archive",
+      "name": "First seen by the Internet Archive",
+      "text": "A long and regular history is a sign that a store is not a fly-by-night operation. It also helps you find old pages and content."
+    },
+    {
+      "section": "hosting",
+      "item": "ip-network",
+      "name": "IP addresses and network",
+      "text": "Knowing who runs the network tells you whom to contact when the store is slow or unreachable. It also shows where your store is actually served from, which can differ from where your host company is based."
+    },
+    {
+      "section": "hosting",
+      "item": "rpki",
+      "name": "RPKI route signing",
+      "text": "Without a signature, another network can announce your addresses, by mistake or on purpose, and pull your traffic away. With a signature, networks that check RPKI ignore such announcements."
+    },
+    {
+      "section": "hosting",
+      "item": "cdn",
+      "name": "CDN",
+      "text": "Without a CDN, every visitor fetches everything from one server, however far away they are. A CDN also means the real server may be somewhere else, which matters when you look for the cause of a problem."
+    },
+    {
+      "section": "hosting",
+      "item": "green-hosting",
+      "name": "Green hosting",
+      "text": "Some customers and partners care about where the energy for online services comes from. Being listed gives you something you can point to."
+    },
+    {
+      "section": "email",
+      "item": "sender",
+      "name": "Sender address",
+      "text": "No store can sign mail from gmail.com. When the sender address cannot be authenticated, the platform sends from an address of its own instead, so customers get order emails from a stranger’s address, and replies and trust suffer."
+    },
+    {
+      "section": "email",
+      "item": "mx",
+      "name": "Mail servers (MX)",
+      "text": "If MX records point to an old provider, replies from customers can go missing. If the domain does not use email at all but says nothing, others can more easily send mail that looks like yours."
+    },
+    {
+      "section": "email",
+      "item": "spf",
+      "name": "SPF",
+      "text": "Without SPF, receiving servers cannot check whether a message from your domain came from a server you allow. Your own mail is more likely to land in spam, and fake mail in your name is easier to pass off."
+    },
+    {
+      "section": "email",
+      "item": "spf-lookups",
+      "name": "SPF lookup limit",
+      "text": "When a record goes over 10 lookups, the SPF check fails, so receivers treat it as if your mail did not pass SPF. This often happens slowly, as more services are added over the years."
+    },
+    {
+      "section": "email",
+      "item": "dmarc",
+      "name": "DMARC",
+      "text": "Without DMARC, each receiver decides on its own what to do with forged mail in your name, and you never hear about it. Gmail and Yahoo ask bulk senders to publish DMARC, so mail without it may be filtered more strictly."
+    },
+    {
+      "section": "email",
+      "item": "dmarc-rua",
+      "name": "DMARC reports (rua)",
+      "text": "Without reports you cannot see who sends mail in your name, so you cannot safely tighten the policy from none to quarantine or reject. You might block your own newsletter tool without knowing."
+    },
+    {
+      "section": "email",
+      "item": "dkim",
+      "name": "DKIM",
+      "text": "Without DKIM, receivers cannot verify that a message was not changed and really came from your domain. DMARC needs SPF or DKIM to pass, and DKIM survives forwarding where SPF often does not."
+    },
+    {
+      "section": "email",
+      "item": "mta-sts-tls-rpt",
+      "name": "MTA-STS and TLS-RPT",
+      "text": "Without MTA-STS, an attacker in the network path can make a sending server fall back to unencrypted delivery. Without TLS-RPT, you do not learn when delivery to you has problems with encryption."
+    },
+    {
+      "section": "email",
+      "item": "bimi",
+      "name": "BIMI",
+      "text": "BIMI is optional. Some mail providers only show the logo when it comes with a paid certificate that verifies the logo, so check what your customers’ mail providers require before investing in it."
+    },
+    {
+      "section": "email",
+      "item": "starttls",
+      "name": "STARTTLS on mail servers",
+      "text": "Without STARTTLS, mail sent to you travels unencrypted between servers. An untrusted certificate is accepted by many servers, but not by those that follow MTA-STS or DANE."
+    },
+    {
+      "section": "email",
+      "item": "dane",
+      "name": "DANE",
+      "text": "DANE protects mail delivery against an attacker who removes encryption or presents a false certificate. It only works if the domain of the mail server is signed with DNSSEC."
+    },
+    {
+      "section": "speed",
+      "item": "performance-score",
+      "name": "Performance score",
+      "text": "Most shoppers arrive on a phone, often on a mobile connection. A slow store loses people before they see a product. The phone score is usually much lower than the desktop one, and it is the one closer to what your customers experience."
+    },
+    {
+      "section": "speed",
+      "item": "lcp",
+      "name": "Largest Contentful Paint",
+      "text": "Until the main content appears, the visitor looks at an empty or half-built page. Many people give up and go back. Google uses Core Web Vitals as one of the signals for ranking pages."
+    },
+    {
+      "section": "speed",
+      "item": "cls",
+      "name": "Cumulative Layout Shift",
+      "text": "When the page jumps, people lose their place and tap the wrong thing, for example a different product or an ad instead of a button. It feels unreliable, especially on a phone."
+    },
+    {
+      "section": "speed",
+      "item": "tbt",
+      "name": "Total Blocking Time",
+      "text": "A page that looks ready but does not respond makes people tap again or leave. Heavy scripts hit phones hardest, because their processors are slower than a computer’s."
+    },
+    {
+      "section": "speed",
+      "item": "page-weight",
+      "name": "Page weight",
+      "text": "Every megabyte takes time on a mobile network and uses up visitors’ data. Many small requests slow the page down too, especially when they go to different servers."
+    },
+    {
+      "section": "speed",
+      "item": "other-pages",
+      "name": "Speed of product and collection pages",
+      "text": "A product page carries the biggest pictures, reviews, recommendations and payment buttons, often from several apps. It can be twice as slow as the home page, and it is the page that decides the sale."
+    },
+    {
+      "section": "speed",
+      "item": "app-weight",
+      "name": "App weight",
+      "text": "Speed tests say “reduce unused JavaScript” but rarely which app to blame. An app you tried once can keep loading for every visitor for years, and some leave their code behind after you uninstall them."
+    },
+    {
+      "section": "speed",
+      "item": "requests-by-type",
+      "name": "Requests by type",
+      "text": "Knowing the total weight is not enough to fix it. If scripts make up most of it, the cause is apps and tracking tools. If images do, the cause is photos that are too large."
+    },
+    {
+      "section": "speed",
+      "item": "failed-audits",
+      "name": "Failed speed audits",
+      "text": "The score alone does not tell you what to do. The failed audits name the concrete causes, and fixing the ones at the top of the list does the most for the score."
+    },
+    {
+      "section": "accessibility",
+      "item": "accessibility-score",
+      "name": "Accessibility score",
+      "text": "People who use a screen reader, a keyboard or large text cannot buy from a store they cannot use. Since 28 June 2025 the European Accessibility Act covers online shops selling to consumers in the EU. Micro-enterprises are exempt."
+    },
+    {
+      "section": "accessibility",
+      "item": "page-language",
+      "name": "Page language",
+      "text": "A screen reader uses the language to choose its voice and pronunciation. Without it, English text may be read with the rules of another language and become hard to understand. Browsers may also offer translation when it is not needed."
+    },
+    {
+      "section": "accessibility",
+      "item": "image-alt",
+      "name": "Image alt text",
+      "text": "Without alt text, a screen reader user hears a file name or nothing, and does not know what the product or banner shows. Search engines also use alt text to understand images."
+    },
+    {
+      "section": "accessibility",
+      "item": "form-labels",
+      "name": "Form field labels",
+      "text": "Without a label, a screen reader user hears \"edit text\" and has to guess what to type. Placeholder text inside the field is not a reliable replacement, because it disappears when typing starts."
+    },
+    {
+      "section": "accessibility",
+      "item": "link-text",
+      "name": "Links without text",
+      "text": "A screen reader announces a link without a name by its web address, or just as \"link\". The user cannot tell the cart from the account page or from Instagram."
+    },
+    {
+      "section": "accessibility",
+      "item": "lighthouse-audits",
+      "name": "Contrast, headings and buttons",
+      "text": "Light grey text on white is hard to read for many people, especially on a phone outdoors. Headings let screen reader users jump through a page, and buttons without a name cannot be used without seeing them."
+    },
+    {
+      "section": "best-practices",
+      "item": "best-practices-score",
+      "name": "Best-practices score",
+      "text": "None of these details is dramatic on its own. Together they show how carefully a site is kept, and some of them, like outdated features, can stop working when browsers change."
+    },
+    {
+      "section": "best-practices",
+      "item": "console-errors",
+      "name": "Console errors",
+      "text": "A script error can stop a menu, a slider or an add to cart button from working without anyone noticing. Errors are often caused by a broken app, or by a script left behind by an app you removed."
+    },
+    {
+      "section": "best-practices",
+      "item": "viewport",
+      "name": "Phone viewport",
+      "text": "Without the tag, the text is tiny and visitors must zoom and scroll sideways to read it. Most shoppers browse on a phone, and many will leave."
+    },
+    {
+      "section": "best-practices",
+      "item": "noopener",
+      "name": "rel=\"noopener\"",
+      "text": "Without it, a page opened from your store could replace your store’s tab with a different page, for example a fake login. Current browsers apply this protection by default, but older ones do not."
+    },
+    {
+      "section": "best-practices",
+      "item": "favicon",
+      "name": "Favicon",
+      "text": "Without a favicon, a blank or default icon shows in tabs and in Google results, and your store is harder to recognise. A broken icon address makes the browser request a missing file on every page."
+    },
+    {
+      "section": "best-practices",
+      "item": "home-screen-icon",
+      "name": "Home-screen icon",
+      "text": "A blurry screenshot on the home screen does not look like your brand. Returning customers who save your store this way see your logo less clearly."
+    },
+    {
+      "section": "best-practices",
+      "item": "text-without-js",
+      "name": "Text without JavaScript",
+      "text": "Many AI tools, link previews in social networks and messaging apps, and some search engines do not run JavaScript. For them, your home page is empty."
+    },
+    {
+      "section": "best-practices",
+      "item": "platform",
+      "name": "Platform",
+      "text": "Knowing the platform tells you where most fixes are made. Some problems are in the platform itself and cannot be changed by you, others are in the theme or apps."
+    },
+    {
+      "section": "broken-links",
+      "item": "internal-links",
+      "name": "Broken internal links",
+      "text": "A broken link is a dead end for a customer who wanted to see a product or a collection. Search engines follow the same links, and links to missing pages waste their visits. Broken links pile up quietly as products and collections change."
+    },
+    {
+      "section": "broken-links",
+      "item": "external-links",
+      "name": "Broken external links",
+      "text": "A link to a closed profile or a missing page makes your store look neglected. Visitors who wanted to check your reviews or follow you cannot."
+    },
+    {
+      "section": "broken-links",
+      "item": "internal-redirects",
+      "name": "Internal links through a redirect",
+      "text": "Each redirect is one more round trip to the server, which adds a little time, especially on a phone. It also shows the link still uses an old address."
+    },
+    {
+      "section": "security-headers",
+      "item": "hsts",
+      "name": "HSTS",
+      "text": "Without HSTS, a visitor who types yourstore.com or follows an old http link makes the first request unencrypted. On a shared network, someone can intercept that first request before your redirect to https happens."
+    },
+    {
+      "section": "security-headers",
+      "item": "content-security-policy",
+      "name": "Content-Security-Policy",
+      "text": "If an attacker manages to put a script into your page, for example through a compromised app or a form field, that script can read what customers type, including card or login details. A CSP that limits scripts stops the browser from running code from places you did not approve."
+    },
+    {
+      "section": "security-headers",
+      "item": "x-content-type-options",
+      "name": "X-Content-Type-Options",
+      "text": "Some browsers try to guess what a file is from its contents. An attacker can upload a file that looks like an image but is treated as a script, and the guess turns it into running code."
+    },
+    {
+      "section": "security-headers",
+      "item": "clickjacking",
+      "name": "Clickjacking protection",
+      "text": "Without it, any site can place your store inside its own page. A visitor may think they are clicking something harmless while actually pressing a button in your store, such as changing account settings."
+    },
+    {
+      "section": "security-headers",
+      "item": "referrer-policy",
+      "name": "Referrer-Policy",
+      "text": "Full addresses can contain search terms, order numbers or other details from the query string. Without a policy, older browsers may pass the whole address to every outside site and service your pages link to or load from."
+    },
+    {
+      "section": "security-headers",
+      "item": "permissions-policy",
+      "name": "Permissions-Policy",
+      "text": "A store rarely needs the camera or the visitor’s location. Without a policy, a third-party script or embedded frame could ask for them, and the visitor would see your store asking."
+    },
+    {
+      "section": "security-headers",
+      "item": "cross-origin-opener-policy",
+      "name": "Cross-Origin-Opener-Policy",
+      "text": "When a page from another site opens yours in a new window, or yours opens it, the two can keep a link to each other. That link can be used to send your visitor’s tab to a fake page or to learn things about it."
+    },
+    {
+      "section": "security-headers",
+      "item": "version-headers",
+      "name": "Software versions in headers",
+      "text": "A version number tells anyone which known security holes might apply to your server. Automated scanners look for exactly this to find outdated software."
+    },
+    {
+      "section": "security-headers",
+      "item": "cookie-flags",
+      "name": "Cookie flags",
+      "text": "A session cookie without Secure can leak over plain http. Without HttpOnly, an injected script can read it and take over a customer’s session. Without SameSite, other sites can make requests to your store that carry the visitor’s cookie."
+    },
+    {
+      "section": "privacy",
+      "item": "third-party-servers",
+      "name": "Third-party servers before consent",
+      "text": "Under EU rules, tracking and analytics generally need the visitor’s consent first. Requests that go out before the banner has an answer can pass personal data, such as the IP address, to other companies. Visitors and authorities can see these requests in any browser."
+    },
+    {
+      "section": "privacy",
+      "item": "cookies-zero-clicks",
+      "name": "Cookies before consent",
+      "text": "EU ePrivacy rules require consent for cookies except those strictly necessary for what the visitor asked for, such as the cart or login. Third-party cookies set before any choice are usually not strictly necessary."
+    },
+    {
+      "section": "privacy",
+      "item": "browser-storage",
+      "name": "Browser storage",
+      "text": "Consent rules for storing information on a device are not limited to cookies; they cover browser storage too. A tracking tool that writes an identifier to localStorage before consent raises the same question as a cookie."
+    },
+    {
+      "section": "privacy",
+      "item": "tracking-tools",
+      "name": "Tracking tools",
+      "text": "Each tool sends data about your visitors to another company. You need to know which ones are on your page to ask for consent properly and to name them in your privacy policy."
+    },
+    {
+      "section": "privacy",
+      "item": "consent-tool",
+      "name": "Consent tool",
+      "text": "If your page uses analytics or ad cookies, visitors usually need a way to choose."
+    },
+    {
+      "section": "privacy",
+      "item": "after-reject",
+      "name": "After Reject",
+      "text": "A banner whose Reject does nothing is worse than no banner: you promise the visitor one thing and do another. It usually happens unnoticed, because a tag added by hand or by an app does not listen to the banner."
+    },
+    {
+      "section": "privacy",
+      "item": "policy-links",
+      "name": "Policy links",
+      "text": "Under the GDPR you must tell people how you use their data when you collect it, and a store collects data from the first order. If the policy exists but cannot be found, visitors and authorities treat it as if it did not."
+    },
+    {
+      "section": "privacy",
+      "item": "privacy-policy-content",
+      "name": "Privacy policy content",
+      "text": "A policy copied from another site or a short generic text often leaves these out. People then cannot tell who to ask about their data, and the policy does not do what the law expects of it."
+    },
+    {
+      "section": "privacy",
+      "item": "template-placeholders",
+      "name": "Unfilled placeholders",
+      "text": "A reader sees an unfinished document and wonders what else is unfinished. More importantly, the information that should have been there, such as your company details or delivery times, is simply missing."
+    },
+    {
+      "section": "business-details",
+      "item": "registration-number",
+      "name": "Registration number",
+      "text": "The EU e-Commerce Directive, Article 5, requires a site that offers goods or services to show the trade register number, and the VAT number if you have one. A careful customer uses the registration number to check that your company exists before paying."
+    },
+    {
+      "section": "business-details",
+      "item": "email-address",
+      "name": "Email address",
+      "text": "The EU e-Commerce Directive, Article 5, requires details that let people contact you quickly and directly, including an email address. A form alone gives the customer no copy of what they sent and no address to quote in a dispute."
+    },
+    {
+      "section": "business-details",
+      "item": "postal-address",
+      "name": "Postal address",
+      "text": "The EU e-Commerce Directive, Article 5, requires the geographic address at which you are established. Customers look for it to know which country’s rules apply and where to send returns or formal letters."
+    },
+    {
+      "section": "business-details",
+      "item": "phone-number",
+      "name": "Phone number",
+      "text": "A phone number is not one of the details Article 5 of the EU e-Commerce Directive always requires, but many customers look for one before paying an unfamiliar store. Under EU consumer rules, if you do publish a phone number, it should be given to customers before they buy."
+    },
+    {
+      "section": "business-details",
+      "item": "company-register",
+      "name": "Company Register match",
+      "text": "A store that names a company that no longer exists looks abandoned or worse to a customer who checks. It also leaves unclear who the customer has a contract with."
+    },
+    {
+      "section": "selling-online",
+      "item": "delivery-payment-page",
+      "name": "Delivery and payment page",
+      "text": "EU consumer rules require you to give delivery costs, delivery arrangements and payment methods before the customer is bound by the order. If these appear only in the cart, people leave to look for them, or buy and then complain."
+    },
+    {
+      "section": "selling-online",
+      "item": "payment-delivery-methods",
+      "name": "Payment and delivery methods",
+      "text": "What the code loads and what your documents promise should match. A payment method in your terms that the checkout no longer offers, or a courier you dropped, confuses buyers."
+    },
+    {
+      "section": "selling-online",
+      "item": "purchase-terms",
+      "name": "Purchase terms",
+      "text": "The EU Consumer Rights Directive requires a seller at a distance to give the buyer clear information before the purchase: who you are, the total price with delivery, payment, delivery, the right of withdrawal and how complaints are handled. Without terms, the buyer has no place to find this."
+    },
+    {
+      "section": "selling-online",
+      "item": "withdrawal-period",
+      "name": "Withdrawal period",
+      "text": "The EU Consumer Rights Directive gives consumers at least 14 days. A shorter period in your terms does not apply, but it misleads buyers about their rights. If you do not inform buyers of the right at all, the period can be extended by up to 12 months."
+    },
+    {
+      "section": "selling-online",
+      "item": "disputes",
+      "name": "Dispute resolution",
+      "text": "Buyers who know there is a fair way to settle a disagreement are more willing to buy from a store they do not know. Some EU countries require sellers to name the dispute resolution body they use."
+    },
+    {
+      "section": "selling-online",
+      "item": "free-delivery-threshold",
+      "name": "Free delivery threshold",
+      "text": "Buyers look for this number while filling their cart. If it is hard to find, or differs between pages, it causes doubt at the moment they decide."
+    },
+    {
+      "section": "search-engines",
+      "item": "title-description",
+      "name": "Title and meta description",
+      "text": "Without a title, search engines invent one from whatever they find on the page. Without a description, they pick a sentence from the page, which may be a cookie notice or a menu label. A title that is too long gets cut off in results, so the end of it, often your store name, disappears."
+    },
+    {
+      "section": "search-engines",
+      "item": "h1",
+      "name": "Main heading (h1)",
+      "text": "Without an h1, the page has no clear main topic in its structure. Screen reader users who jump to the main heading find nothing. Several h1 headings are not an error, but they often mean the theme marks up logos or banners as headings by accident."
+    },
+    {
+      "section": "search-engines",
+      "item": "canonical",
+      "name": "Canonical address",
+      "text": "Without a canonical address, search engines guess which version of a page is the main one, and may split signals between several copies. A canonical tag that points to the wrong address, such as an old domain or a staging site, can push the real page out of results."
+    },
+    {
+      "section": "search-engines",
+      "item": "noindex",
+      "name": "Noindex on the home page",
+      "text": "A noindex on the home page tells Google and Bing to leave your store out of their results. It is often left behind from the time the site was being built, and nothing on the page itself shows that it is there."
+    },
+    {
+      "section": "search-engines",
+      "item": "structured-data",
+      "name": "Structured data",
+      "text": "One missing comma makes a whole JSON-LD block invalid, and nothing on the page shows the error. Without the fields Google requires, a product or business will not get the richer listing that the code was added for."
+    },
+    {
+      "section": "search-engines",
+      "item": "product-data",
+      "name": "Product data: price",
+      "text": "Shoppers compare prices in the search results, before they open any store. A product without a price there is easily passed over. A theme change or a page builder can drop the product data from every product at once, and the pages look the same to you."
+    },
+    {
+      "section": "search-engines",
+      "item": "product-details",
+      "name": "Product data: details",
+      "text": "Without a product code, Google cannot tell that your product is the same one other stores sell, so it may be left out of price comparisons. Without stock information, people click through to a product they cannot buy."
+    },
+    {
+      "section": "search-engines",
+      "item": "hreflang",
+      "name": "Language versions (hreflang)",
+      "text": "If your store has several languages without hreflang, search engines may show the wrong language to a visitor, or treat the versions as duplicates of each other."
+    },
+    {
+      "section": "search-engines",
+      "item": "sitemap-robots",
+      "name": "Sitemap and robots.txt",
+      "text": "Without a sitemap, search engines find pages only by following links, so pages with few links can take a long time to appear. A \"Disallow: /\" for all robots, often left from development, asks every search engine to stay away from the entire site."
+    },
+    {
+      "section": "search-engines",
+      "item": "sitemap-pages",
+      "name": "Other pages that fail or redirect",
+      "text": "The home page is only one page. A sitemap that lists deleted products or old addresses sends search engines to dead ends and wastes the time they give your store, and the same broken addresses are often linked from menus and old posts."
+    },
+    {
+      "section": "search-engines",
+      "item": "sitemap-noindex",
+      "name": "Other pages with noindex",
+      "text": "The two signals contradict each other, and search engines follow the noindex. It is often left behind by an SEO app, a “hide from search” setting or a theme change, and it quietly takes products out of search."
+    },
+    {
+      "section": "search-engines",
+      "item": "sampled-pages",
+      "name": "The basics on other pages",
+      "text": "Themes and apps get the home page right and leave the rest to templates. A collection template without a description, a blog template with two h1 headings or a product template that drops the product data repeats the same gap on hundreds of pages."
+    },
+    {
+      "section": "search-engines",
+      "item": "lighthouse-seo",
+      "name": "Lighthouse SEO score",
+      "text": "The checks are simple, but each failed one is something search engines can stumble over, such as links without text or a page blocked from indexing. A low score usually points to a few concrete fixes rather than a big project."
+    },
+    {
+      "section": "search-engines",
+      "item": "heading-outline",
+      "name": "Heading outline",
+      "text": "Themes often use heading tags for styling, so the outline ends up with headings such as \"Menu\" or \"Subscribe\" and skips real topics. A person who navigates by headings then gets a confusing picture of the page."
+    },
+    {
+      "section": "catalog",
+      "item": "no-picture",
+      "name": "Product pictures",
+      "text": "Shoppers scroll past a grey placeholder, and Google’s shopping results do not show a product without an image. A product without a picture is usually one that was added in a hurry and never finished."
+    },
+    {
+      "section": "catalog",
+      "item": "picture-alt",
+      "name": "Alt text on product pictures",
+      "text": "Without alt text a blind shopper hears only “image” and cannot tell one product photo from another. Since June 2025 the European Accessibility Act covers online stores selling to consumers in the EU. Image search also relies on alt text to know what a picture shows."
+    },
+    {
+      "section": "catalog",
+      "item": "thin-descriptions",
+      "name": "Product descriptions",
+      "text": "A shopper who cannot read what they are buying asks, or leaves. A search engine with nothing to read has nothing to show the page for, and it may treat near-empty product pages as low value."
+    },
+    {
+      "section": "catalog",
+      "item": "duplicate-titles",
+      "name": "Duplicate product titles",
+      "text": "When several pages have the same title, search engines pick one to show and hide the rest, and shoppers in the results cannot tell them apart. It often happens when products are duplicated for a new colour or size."
+    },
+    {
+      "section": "catalog",
+      "item": "search-lengths",
+      "name": "Length of search titles and descriptions",
+      "text": "The words that get cut are often the ones that matter: the model, the size or the price. A shopper deciding between results sees only the beginning."
+    },
+    {
+      "section": "catalog",
+      "item": "barcodes",
+      "name": "Product barcodes",
+      "text": "Google Shopping and other marketplaces ask for the GTIN of goods made by another brand, and use it to match your offer to the product people search for. A missing barcode can keep an offer out of shopping results."
+    },
+    {
+      "section": "social-sharing",
+      "item": "open-graph",
+      "name": "Open Graph tags",
+      "text": "Without Open Graph, a shared link shows up with no picture or with one the app picked at random, such as a payment logo or a tiny icon. A link that looks broken gets fewer clicks."
+    },
+    {
+      "section": "social-sharing",
+      "item": "share-image",
+      "name": "Share image",
+      "text": "The image is often set once by a theme and forgotten: it may be a placeholder, an old logo, a picture with text cut off at the edges, or a file that no longer opens."
+    },
+    {
+      "section": "social-sharing",
+      "item": "product-image",
+      "name": "Product share picture",
+      "text": "People share products far more often than home pages: “look at this one”, “should I get it?”. If the link shows a logo or nothing, the friend does not see what it is about."
+    },
+    {
+      "section": "social-sharing",
+      "item": "x-card",
+      "name": "X (Twitter) card",
+      "text": "Without twitter:card, X may show your link as a small preview with a thumbnail instead of a large image. If you have no Open Graph either, the link may show no image at all."
+    },
+    {
+      "section": "social-sharing",
+      "item": "social-profiles",
+      "name": "Links to social profiles",
+      "text": "People often check a store’s social profiles to see whether it is real and active before they buy. If they cannot find the profiles from your site, they may find an old page, a fake one, or nothing."
+    },
+    {
+      "section": "social-sharing",
+      "item": "app-links",
+      "name": "Links to your apps",
+      "text": "If you have an app but your site does not link to it, customers have to search for it in the store, where they may find a copycat or give up."
+    },
+    {
+      "section": "standard-files",
+      "item": "robots-sitemap",
+      "name": "robots.txt and sitemap",
+      "text": "A single \"Disallow: /\" line can hide a whole store from search engines. Without a sitemap, new products may take longer to appear in search. robots.txt only asks; it does not protect anything, so pages you block are still public."
+    },
+    {
+      "section": "standard-files",
+      "item": "security-txt",
+      "name": "security.txt",
+      "text": "Someone who finds a hole in your site, such as an exposed customer list, needs to know whom to tell. Without a contact they may give up, post it publicly, or send it to a generic address nobody reads. An expired file suggests the contact may be out of date."
+    },
+    {
+      "section": "standard-files",
+      "item": "llms-txt",
+      "name": "llms.txt",
+      "text": "AI tools that read your site have to work through menus, banners and scripts to find what matters. llms.txt offers them a clean summary instead. It is still unclear which AI tools actually read the file, so treat it as a small extra, not a must."
+    },
+    {
+      "section": "standard-files",
+      "item": "humans-ads-ai",
+      "name": "humans.txt, ads.txt and ai.txt",
+      "text": "If you sell ad space through ad networks without ads.txt, Google AdSense shows a warning and some buyers skip your ad space. humans.txt and ai.txt change nothing technically; major AI companies more often follow robots.txt rules for their own robots than ai.txt."
+    },
+    {
+      "section": "standard-files",
+      "item": "tdm-gpc",
+      "name": "TDM reservation and GPC",
+      "text": "Under Article 4 of the EU Directive on copyright in the Digital Single Market, text and data mining is allowed unless the rights holder has reserved it in a machine-readable way; tdmrep.json is one such way. GPC comes mostly from US privacy law. In Europe, cookie consent matters more, but the file shows you take the signal into account."
+    },
+    {
+      "section": "standard-files",
+      "item": "carbon-txt",
+      "name": "carbon.txt",
+      "text": "Nothing breaks without it. It matters only if you want to show customers that your hosting runs on renewable energy, and to let tools verify that claim."
+    },
+    {
+      "section": "standard-files",
+      "item": "manifest-opensearch",
+      "name": "Web app manifest and OpenSearch",
+      "text": "Without a manifest, a customer who adds your store to their home screen gets a screenshot or a generic icon instead of your logo. Without OpenSearch, nothing breaks; it is a small convenience for people who search your store often."
+    },
+    {
+      "section": "standard-files",
+      "item": "per-file-advice",
+      "name": "Advice for each file",
+      "text": "Lists of \"files every site should have\" mix the important with the trivial. A wrong line in robots.txt can hide a whole store, while a missing humans.txt changes nothing. Without context, it is hard to know which to fix first."
+    },
+    {
+      "section": "ai",
+      "item": "ai-robots",
+      "name": "AI robots in robots.txt",
+      "text": "Many stores block AI robots by accident, through a hosting or security setting, and then wonder why assistants know nothing about them. Others allow everything without knowing their content may be used for training. Blocking a training robot such as GPTBot does not block that company’s search robot, and Google-Extended controls use for Gemini, not Google Search."
+    },
+    {
+      "section": "ai",
+      "item": "content-signal",
+      "name": "Content-Signal",
+      "text": "Ordinary robots.txt rules can only allow or block a robot, and one company’s robot may be used for several purposes. Content-Signal lets you say, for example, yes to search and AI answers but no to training."
+    },
+    {
+      "section": "ai",
+      "item": "llms-txt",
+      "name": "llms.txt",
+      "text": "An AI tool reading your home page has to separate your offer from menus, banners and scripts. llms.txt hands it a clean summary. It is not clear which AI tools read the file today, so it is a small extra rather than a priority."
+    },
+    {
+      "section": "ai",
+      "item": "agent-interfaces",
+      "name": "Agent interfaces",
+      "text": "Most sites do not need any of this. AI assistants read a normal store page the way a person does. These interfaces matter only when you offer an API or a process that software could complete for a customer, and even then several of them may change or disappear."
+    },
+    {
+      "section": "ai",
+      "item": "text-without-javascript",
+      "name": "Text without JavaScript",
+      "text": "Google runs JavaScript, but most AI robots do not. If your products and descriptions appear only after scripts run, those robots see an empty page, and assistants cannot describe or recommend your store."
+    },
+    {
+      "section": "ai",
+      "item": "what-claude-says",
+      "name": "What Claude says about your store",
+      "text": "If an assistant cannot find your store, or describes it wrong, a customer who asks it gets a guess or someone else’s name. Answers vary a little from one asking to the next, so one answer is a sample, not a verdict."
+    },
+    {
+      "section": "backlinks",
+      "item": "linking-domains",
+      "name": "Linking domains",
+      "text": "Links from other sites are how both people and search engines find a small store. A store with no links depends entirely on ads and direct visits."
+    },
+    {
+      "section": "backlinks",
+      "item": "top-50",
+      "name": "Top 50 linking domains",
+      "text": "The list shows who already vouches for you, and sometimes surprises: a link from a site you no longer work with, or from spam sites you have never heard of."
+    },
+    {
+      "section": "backlinks",
+      "item": "web-graph-rank",
+      "name": "Place in the web graph",
+      "text": "The rank helps you see where you stand compared with other domains and track change over time. A very low rank usually means few links from well-connected sites."
+    },
+    {
+      "section": "backlinks",
+      "item": "redirecting-domains",
+      "name": "Domains that redirect to you",
+      "text": "Redirecting domains are easy to forget. If one expires, someone else can register it and use your old name, or the links pointing to it stop reaching you."
+    }
+  ]
+}

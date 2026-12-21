@@ -1,7 +1,6 @@
 /* Kautkata admin page. Colours from kautkata.com ("Aqua splash"): ink #0D3940, aqua #85CED1, foam #F3FAFA. */
 .kautkata-title { display: flex; align-items: center; gap: 12px; }
 .kautkata-lead { max-width: 46em; font-size: 14px; }
+.kautkata-muted { color: #646970; }
 .kautkata-card { background: #fff; border: 1px solid #c3c4c7; border-top: 4px solid #85CED1; padding: 4px 20px 12px; margin: 16px 0; max-width: 52em; }
-/* The dashboard fills the page below the title; it scrolls inside. */
-.kautkata-frame { display: block; width: 100%; height: calc(100vh - 160px); min-height: 600px; margin-top: 12px; border: 1px solid #c3c4c7; background: #f0f0f1; }
-.kautkata-foot { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #646970; }
+.kautkata-foot { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: #646970; }

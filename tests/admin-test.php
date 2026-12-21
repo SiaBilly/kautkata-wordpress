@@ -65,8 +65,10 @@ class Kautkata_Admin_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '<iframe', $html );
 	}
 
-	public function test_shows_the_dashboard_once_connected() {
-		$this->sign_in( 'administrator' );
+	/**
+	 * A connected site.
+	 */
+	private function connected() {
 		update_option(
 			Kautkata_API::OPTION,
 			array(
@@ -76,11 +78,37 @@ class Kautkata_Admin_Test extends WP_UnitTestCase {
 				'domain'    => 'example.org',
 			)
 		);
+	}
+
+	public function test_draws_the_dashboard_in_the_page_once_connected() {
+		$this->sign_in( 'administrator' );
+		$this->connected();
 		$html = self::page();
-		$this->assertMatchesRegularExpression( '#<iframe class="kautkata-frame" src="https://app\.kautkata\.com/wordpress\?wp=a{32}\.\d+\.[0-9a-f]{64}&\#038;locale=#', $html );
+		$this->assertStringNotContainsString( '<iframe', $html, 'WordPress.org allows no iframe of the dashboard' );
+		$this->assertStringNotContainsString( 'app.kautkata.com', $html, 'the browser talks only to this site' );
+		$this->assertStringContainsString( '<div id="kautkata-app"', $html );
+		$this->assertMatchesRegularExpression( '#data-api="[^"]*kautkata(/|%2F)v1(/|%2F)app"#', $html );
+		$this->assertMatchesRegularExpression( '#data-nonce="[0-9a-f]{10}"#', $html );
 		$this->assertStringContainsString( 'Connected to Kautkata as example.org.', $html );
 		$this->assertStringContainsString( 'value="kautkata_disconnect"', $html );
 		$this->assertStringNotContainsString( 'name="kautkata_agree"', $html );
+	}
+
+	public function test_loads_the_dashboard_script_only_on_its_page_once_connected() {
+		$this->sign_in( 'administrator' );
+		Kautkata_Admin::assets( 'toplevel_page_kautkata' );
+		$this->assertTrue( wp_style_is( 'kautkata-admin' ) );
+		$this->assertFalse( wp_style_is( 'kautkata-dashboard' ), 'not before connecting' );
+
+		$this->connected();
+		Kautkata_Admin::assets( 'index.php' );
+		$this->assertFalse( wp_style_is( 'kautkata-dashboard' ), 'not on other pages' );
+
+		Kautkata_Admin::assets( 'toplevel_page_kautkata' );
+		$this->assertTrue( wp_style_is( 'kautkata-dashboard' ) );
+		ob_start();
+		wp_script_modules()->print_enqueued_script_modules();
+		$this->assertMatchesRegularExpression( '#<script[^>]* src="[^"]*assets/dashboard/dashboard\.js\?ver=' . preg_quote( KAUTKATA_VERSION, '#' ) . '" type="module"#', (string) ob_get_clean() );
 	}
 
 	public function test_editors_see_nothing() {

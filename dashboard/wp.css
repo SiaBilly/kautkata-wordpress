@@ -1,0 +1,6 @@
+/* The dashboard inside wp-admin's own page (no frame): it sits in .wrap, so it keeps wp-admin's background and fonts. */
+.kk-admin.kk-wp-native { background: transparent; }
+.kk-wp-native .kk-nav { padding: 0; margin: 8px 0 0; }
+#kautkata-app:empty::before { content: ""; display: block; width: 20px; height: 20px; margin: 40px auto; border: 2px solid #c3c4c7; border-top-color: #2271b1; border-radius: 50%; animation: kautkata-spin 0.8s linear infinite; }
+@keyframes kautkata-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #kautkata-app:empty::before { animation: none; } }

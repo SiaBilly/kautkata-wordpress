@@ -1,6 +1,6 @@
 <?php
 /**
- * The link to Kautkata: registering the site with kautkata.com, and the signed address of the dashboard.
+ * The link to Kautkata: registering the site with kautkata.com, and the app's API behind the dashboard.
  *
  * @package Kautkata
  */
@@ -17,7 +17,7 @@ class Kautkata_API {
 	/** How long kautkata.com may call back to confirm a connect, in seconds. */
 	const VERIFY_WINDOW = 300;
 
-	/** How long one opening of the dashboard stays signed in, in seconds. */
+	/** How long a signed token is good for, in seconds. */
 	const TOKEN_LIFE = 43200;
 
 	/**
@@ -30,7 +30,7 @@ class Kautkata_API {
 	}
 
 	/**
-	 * The Kautkata app, whose dashboard the plugin's page shows.
+	 * The Kautkata app, whose API the dashboard on the plugin's page reads.
 	 *
 	 * @return string
 	 */
@@ -151,20 +151,45 @@ class Kautkata_API {
 	}
 
 	/**
-	 * The dashboard's address for this page load: a token kautkata.com checks, good for TOKEN_LIFE seconds.
+	 * A token kautkata.com checks: this site's id, an expiry TOKEN_LIFE seconds ahead, and their signature.
 	 *
 	 * @param array $site From site().
 	 * @return string
 	 */
-	public static function dashboard_url( $site ) {
-		$exp   = time() + self::TOKEN_LIFE;
-		$token = $site['id'] . '.' . $exp . '.' . hash_hmac( 'sha256', 'open:' . $site['id'] . '.' . $exp, $site['secret'] );
-		return add_query_arg(
-			array(
-				'wp'     => $token,
-				'locale' => get_user_locale(),
-			),
-			self::app_url() . '/wordpress'
+	public static function token( $site ) {
+		$exp = time() + self::TOKEN_LIFE;
+		return $site['id'] . '.' . $exp . '.' . hash_hmac( 'sha256', 'open:' . $site['id'] . '.' . $exp, $site['secret'] );
+	}
+
+	/**
+	 * Calls the app's API for this site (app.kautkata.com/api/wordpress), from this server.
+	 *
+	 * @param array      $site   From site().
+	 * @param string     $method GET or POST.
+	 * @param array|null $fields Form fields to post.
+	 * @return array|WP_Error The answer: status and decoded body.
+	 */
+	public static function app( $site, $method, $fields = null ) {
+		$args = array(
+			'method'  => $method,
+			'timeout' => 20,
+			'headers' => array( 'X-Kautkata-Token' => self::token( $site ) ),
 		);
+		if ( null !== $fields ) {
+			$args['body'] = $fields;
+		}
+		$response = wp_remote_request( add_query_arg( 'locale', get_user_locale(), self::app_url() . '/api/wordpress' ), $args );
+		if ( is_wp_error( $response ) ) {
+			return new WP_Error( 'kautkata_network', $response->get_error_message() );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$data = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( 401 === $code ) {
+			return new WP_Error( 'kautkata_token', '' );
+		}
+		if ( ! is_array( $data ) || $code >= 400 ) {
+			return new WP_Error( 'kautkata_server', '' );
+		}
+		return $data;
 	}
 }

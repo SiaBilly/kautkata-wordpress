@@ -1,0 +1,196 @@
+/* The pages, dressed as the Shopify admin. Pages, cards, buttons, badges, fields, banners, icons and the spacing between
+   cards are Shopify's own components (s-page, s-section, s-stack…); this file holds what they don't have: the lists, the
+   status cards' grid, the progress bar and the windows, in the admin's type sizes and colours. Colour means status.
+   Every rule sits under .kk so nothing leaks into Shopify's own components. */
+.kk {
+  --kk-ink: #303030;
+  --kk-muted: #616161;
+  --kk-border: #e3e3e3;
+  --kk-soft: #f7f7f7;
+  --kk-hover: #f1f1f1;
+  --kk-selected: #ebebeb;
+  --kk-link: #005bd3;
+  --kk-focus: #005bd3;
+  color: var(--kk-ink);
+  font: 450 13px/20px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.kk *, .kk *::before, .kk *::after { box-sizing: border-box; }
+.kk p, .kk h2, .kk h3, .kk ul, .kk ol { margin: 0; padding: 0; }
+.kk ul, .kk ol { list-style: none; }
+.kk h2, .kk h3 { font-size: 13px; line-height: 20px; font-weight: 650; }
+.kk a { color: var(--kk-link); }
+.kk-muted { color: var(--kk-muted); }
+.kk-strong { font-weight: 600; }
+.kk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kk code { padding: 0 4px; border-radius: 4px; background: var(--kk-hover); font-size: 12px; overflow-wrap: anywhere; }
+
+.kk:focus, .kk-section:focus { outline: none; }
+
+/* The menu of /preview, after the admin's sidebar; above the page on a narrow screen. */
+.kk-admin { min-height: 100vh; background: #f1f1f1; }
+.kk-nav { display: grid; gap: 2px; padding: 12px; background: #ebebeb; }
+.kk.kk-nav a { overflow: hidden; padding-block: 4px; padding-inline: 36px 8px; border-radius: 8px; color: var(--kk-ink); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.kk-nav > strong { padding: 4px 8px; font-weight: 600; }
+.kk.kk-nav a:hover { background: #f1f1f1; }
+.kk.kk-nav a[aria-current] { background: #fafafa; font-weight: 600; }
+@media (min-width: 769px) {
+  .kk-admin { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+  .kk-nav { position: sticky; top: 0; align-content: start; height: 100vh; }
+}
+/* The Wix app (routes/wix.tsx): Wix dashboard colours and tabs across the top instead of the admin's side menu, which
+   Wix already has. */
+.kk-admin.kk-wix { display: block; background: #f0f4f7; font-family: Madefor, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.kk-wix .kk-nav { position: static; height: auto; display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 24px 0; background: transparent; border-bottom: 1px solid #dfe5eb; }
+.kk-wix .kk-nav > strong { display: none; }
+.kk-wix .kk.kk-nav a { padding: 8px 12px; border-radius: 0; border-bottom: 3px solid transparent; color: #32536a; }
+.kk-wix .kk.kk-nav a:hover { background: transparent; color: #116dff; }
+.kk-wix .kk.kk-nav a[aria-current] { background: transparent; color: #116dff; border-bottom-color: #116dff; font-weight: 700; }
+.kk-admin.kk-wp { display: block; background: #f0f0f1; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
+.kk-wp .kk-nav { position: static; height: auto; display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0 20px; background: transparent; border-bottom: 1px solid #c3c4c7; }
+.kk-wp .kk-nav > strong { display: none; }
+.kk-wp .kk.kk-nav a { margin-bottom: -1px; padding: 6px 10px; border: 1px solid #c3c4c7; border-radius: 0; background: #dcdcde; color: #50575e; font-weight: 600; }
+.kk-wp .kk.kk-nav a:hover { background: #fff; color: #3c434a; }
+.kk-wp .kk.kk-nav a[aria-current] { background: #f0f0f1; border-bottom-color: #f0f0f1; color: #000; }
+.kk a:focus-visible, .kk button:focus-visible, .kk summary:focus-visible { outline: 2px solid var(--kk-focus); outline-offset: 1px; border-radius: 8px; }
+
+/* Cards */
+.kk-section { display: grid; gap: 12px; scroll-margin-top: 16px; }
+.kk-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.kk-section-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: auto; }
+.kk-section-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.kk-badges { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+
+.kk-password { display: flex; align-items: center; gap: 12px; }
+.kk-password-field { flex: 1; min-width: 0; }
+
+/* A section's results, in a window */
+.kk .kk-dialog-body > .kk-runs { display: grid; gap: 4px; justify-items: start; margin: 8px 8px 12px; }
+.kk-runs ul { width: 100%; }
+.kk-run { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 4px 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.kk .kk-run:focus-visible { outline-offset: -2px; }
+.kk-run:hover { background: var(--kk-hover); }
+.kk-run[aria-current] { background: var(--kk-selected); }
+.kk .kk-old { padding: 8px 12px; border-radius: 8px; background: #eaf4ff; }
+
+/* Numbers */
+.kk .kk-metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 16px; margin: 0 0 12px; }
+.kk-metric { display: grid; align-content: start; gap: 2px; }
+.kk-metric dt { color: var(--kk-muted); }
+.kk-metric dd { margin: 0; }
+.kk-metric strong { font-size: 20px; line-height: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kk-metric-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+
+/* Dashboard */
+.kk .kk-summary h2 { font-size: 20px; line-height: 28px; text-wrap: balance; }
+.kk-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-block-end: 8px; }
+.kk-score-n { font-size: 40px; line-height: 44px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kk-cards h2 { text-wrap: balance; }
+.kk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.kk a.kk-plain { color: inherit; text-decoration: none; }
+.kk a.kk-plain:hover { text-decoration: underline; }
+.kk-status-counts { display: grid; gap: 6px; }
+.kk-status-counts li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.kk-change { display: inline-flex; align-items: center; gap: 8px; color: var(--kk-muted); font-size: 12px; }
+.kk-change > span { display: inline-flex; align-items: center; }
+.kk-change .is-better { color: #0c5132; font-weight: 650; }
+.kk-change .is-worse { color: #8e0b21; font-weight: 650; }
+.kk-rows { overflow: hidden; border: 1px solid var(--kk-border); border-radius: 8px; }
+.kk-rows > li + li { border-top: 1px solid var(--kk-border); }
+.kk-grow { flex: 1; min-width: 0; }
+.kk a.kk-row { display: flex; align-items: center; gap: 8px 12px; min-height: 40px; padding: 8px 12px; color: var(--kk-ink); text-decoration: none; }
+.kk a.kk-row:hover { background: var(--kk-soft); }
+.kk a.kk-row[aria-current] { background: var(--kk-selected); }
+
+/* Compare with a competitor */
+.kk-compare { overflow-x: auto; }
+.kk-compare table { width: 100%; border-collapse: collapse; }
+.kk-compare th, .kk-compare td { padding: 8px 12px; border-bottom: 1px solid var(--kk-border); text-align: start; vertical-align: top; }
+.kk-compare tr > :first-child { padding-inline-start: 0; }
+.kk-compare thead th { min-width: 120px; overflow-wrap: anywhere; }
+.kk-compare tbody th { font-weight: 450; }
+.kk-compare tbody td { font-weight: 650; font-variant-numeric: tabular-nums; }
+.kk-compare tbody tr:first-child td { font-size: 20px; line-height: 28px; }
+.kk-compare tfoot td { border: 0; }
+.kk-compare-do { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.kk-compare-add { display: flex; align-items: end; gap: 12px; max-width: 480px; }
+.kk .kk-compare-lines { margin-top: 8px; }
+
+/* A check line: one row that opens in place */
+.kk-check > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 48px auto auto; align-items: center; gap: 4px 12px; min-height: 44px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.kk-check > summary::-webkit-details-marker { display: none; }
+.kk-check > summary:hover { background: var(--kk-soft); }
+.kk .kk-check > summary:focus-visible { outline-offset: -2px; }
+.kk-where { display: block; font-weight: 450; }
+.kk-check-value { font-weight: 650; font-variant-numeric: tabular-nums; max-width: 32ch; overflow-wrap: anywhere; text-align: end; }
+.kk-check > summary > .kk-badges { justify-content: flex-end; min-width: 112px; }
+.kk-check-open { display: inline-flex; min-width: 96px; align-items: center; justify-content: flex-end; gap: 4px; }
+.kk-check-fix { color: var(--kk-link); }
+.kk-check > summary:hover .kk-check-fix { text-decoration: underline; }
+.kk-spark { display: block; overflow: visible; fill: none; stroke: var(--kk-muted); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.kk-check-body { display: grid; gap: 12px; padding: 4px 16px 16px 44px; padding-inline: 44px 16px; }
+.kk-check-body > p, .kk-check-body ol, .kk-check-body ol + p { max-width: 72ch; }
+.kk .kk-check-body ol { margin-block: 4px; padding-inline-start: 18px; list-style: decimal; }
+.kk .kk-looks { display: grid; gap: 4px; margin-top: 4px; }
+.kk .kk-looks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(90px, auto); gap: 8px; border: 0; }
+.kk-look-said { font-weight: 550; font-variant-numeric: tabular-nums; }
+.kk .kk-more { margin-top: 12px; }
+.kk-link { padding: 0; border: 0; background: none; color: var(--kk-link); font: inherit; cursor: pointer; }
+.kk-link:hover { text-decoration: underline; }
+
+.kk-reports { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--kk-border); }
+.kk-reports ul { display: grid; gap: 4px; }
+.kk-reports li { display: flex; flex-wrap: wrap; gap: 0 8px; }
+
+/* Scanning */
+.kk-progress { display: grid; gap: 8px; }
+.kk-progress > .kk-tip { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--kk-border); }
+.kk-track { position: relative; height: 8px; overflow: hidden; border-radius: 4px; background: var(--kk-selected); }
+.kk-track.is-waiting::before {
+  position: absolute; inset: 0 auto 0 0; width: 100%; content: "";
+  background: linear-gradient(90deg, transparent 0%, var(--kk-ink) 12%, var(--kk-ink) 23%, transparent 30%);
+  animation: kk-sweep 2.25s ease-in-out infinite;
+}
+.kk-fill { height: 100%; border-radius: 4px; background: var(--kk-ink); transition: width .8s ease-out; }
+@keyframes kk-sweep { from { transform: translateX(-30%); } to { transform: translateX(100%); } }
+.kk-status { color: var(--kk-muted); font-size: 12px; line-height: 16px; }
+.kk-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.kk-tip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; animation: kk-in .5s ease-out; }
+.kk-tip p { color: var(--kk-muted); }
+@keyframes kk-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Windows */
+.kk-dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 16px; color: var(--kk-ink); box-shadow: 0 20px 20px -8px rgba(26, 26, 26, .28); }
+.kk-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+.kk-dialog-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--kk-border); background: #f3f3f3; }
+.kk .kk-dialog-head h2 { font-size: 14px; }
+.kk-dialog-body > :not(.kk-dialog-head) { margin-inline: 16px; }
+.kk-dialog-pad { display: grid; gap: 8px; padding-block: 16px; }
+.kk-close { display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.kk-close:hover { background: var(--kk-selected); }
+
+@media (max-width: 490px) {
+  /* Shopify's cards reach the screen's edges here; text between them keeps their inner margin. */
+  .kk s-stack > .kk-muted { padding-inline: 16px; }
+  /* The value, trend and badge go under the line's name. */
+  .kk-check > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .kk-check > summary > .kk-check-open { grid-area: 1 / 3; }
+  .kk-check-fix { display: none; }
+  .kk-check-open, .kk-check > summary > .kk-badges { min-width: 0; justify-content: flex-start; }
+  .kk-check-value { text-align: start; }
+  .kk-check-value:empty, .kk-check-trend:empty { display: none; }
+  .kk-check-value, .kk-check-trend, .kk-check > summary > .kk-badges { grid-column: 2; }
+  .kk-check-body { padding-inline: 16px; }
+  .kk .kk-looks li { grid-template-columns: auto minmax(0, 1fr); }
+  .kk-looks li > :nth-child(n + 3) { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-track.is-waiting::before { animation: none; background: repeating-linear-gradient(135deg, var(--kk-ink) 0 5px, transparent 5px 14px); }
+  .kk-fill { transition: none; }
+  .kk-tip { animation: none; }
+}
+
+/* Monthly monitoring (components/Monitoring.tsx) */
+.kk-list { display: grid; gap: 4px; margin: 0; padding-inline-start: 20px; }
+ul.kk-reports { list-style: none; margin: 0; padding-inline-start: 0; }
+.kk-note { display: grid; gap: 6px; padding-inline-start: 12px; border-inline-start: 4px solid var(--kk-border); }
+.kk-note h3 { margin: 0; font-size: inherit; }

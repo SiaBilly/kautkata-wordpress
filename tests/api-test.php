@@ -188,17 +188,12 @@ class Kautkata_API_Test extends WP_UnitTestCase {
 		$this->assertSame( array( 404, 404, 404, 404 ), $statuses );
 	}
 
-	public function test_dashboard_url_carries_a_signed_token() {
+	public function test_token_is_signed_and_expires() {
 		$site = array(
 			'id'     => str_repeat( 'a', 32 ),
 			'secret' => str_repeat( 'b', 64 ),
 		);
-		$url  = Kautkata_API::dashboard_url( $site );
-		$this->assertStringStartsWith( 'https://app.kautkata.com/wordpress?', $url );
-
-		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
-		$this->assertSame( get_user_locale(), $query['locale'] );
-		list( $id, $exp, $sig ) = explode( '.', $query['wp'] );
+		list( $id, $exp, $sig ) = explode( '.', Kautkata_API::token( $site ) );
 		$this->assertSame( $site['id'], $id );
 		$this->assertEqualsWithDelta( time() + Kautkata_API::TOKEN_LIFE, (int) $exp, 5 );
 		$this->assertSame( hash_hmac( 'sha256', 'open:' . $id . '.' . $exp, $site['secret'] ), $sig );
@@ -210,5 +205,78 @@ class Kautkata_API_Test extends WP_UnitTestCase {
 		Kautkata_API::disconnect();
 		$this->assertNull( Kautkata_API::site() );
 		$this->assertFalse( get_option( Kautkata_API::OPTION ) );
+	}
+
+	/**
+	 * Connects, with kautkata.com answering ok.
+	 *
+	 * @return array The site.
+	 */
+	private function connect_site() {
+		update_option(
+			Kautkata_API::OPTION,
+			array(
+				'id'        => str_repeat( 'c', 32 ),
+				'secret'    => str_repeat( 'd', 64 ),
+				'connected' => true,
+			)
+		);
+		return Kautkata_API::site();
+	}
+
+	public function test_app_asks_with_a_signed_token() {
+		$site = $this->connect_site();
+		$this->reply_with( self::answer( array( 'dashboard' => array( 'host' => 'example.org' ) ) ) );
+
+		$this->assertSame( 'example.org', Kautkata_API::app( $site, 'GET' )['dashboard']['host'] );
+
+		list( $url, $args ) = $this->sent[0];
+		$this->assertStringStartsWith( 'https://app.kautkata.com/api/wordpress?locale=', $url );
+		$this->assertSame( 'GET', $args['method'] );
+		$this->assertEmpty( isset( $args['body'] ) ? $args['body'] : null );
+		list( $id, $exp, $sig ) = explode( '.', $args['headers']['X-Kautkata-Token'] );
+		$this->assertSame( $site['id'], $id );
+		$this->assertGreaterThan( time(), (int) $exp );
+		$this->assertSame( hash_hmac( 'sha256', 'open:' . $id . '.' . $exp, $site['secret'] ), $sig );
+	}
+
+	public function test_app_posts_the_fields() {
+		$site = $this->connect_site();
+		$this->reply_with( self::answer( array( 'error' => null ) ) );
+		Kautkata_API::app( $site, 'POST', array( 'intent' => 'buy' ) );
+		$this->assertSame( 'POST', $this->sent[0][1]['method'] );
+		$this->assertSame( array( 'intent' => 'buy' ), $this->sent[0][1]['body'] );
+	}
+
+	public function test_app_errors() {
+		$site = $this->connect_site();
+		$this->reply_with(
+			array(
+				'headers'  => array(),
+				'body'     => '{"error":"token"}',
+				'response' => array( 'code' => 401 ),
+				'cookies'  => array(),
+			)
+		);
+		$this->assertSame( 'kautkata_token', Kautkata_API::app( $site, 'GET' )->get_error_code() );
+	}
+
+	public function test_app_server_error() {
+		$site = $this->connect_site();
+		$this->reply_with(
+			array(
+				'headers'  => array(),
+				'body'     => '<html>Bad gateway</html>',
+				'response' => array( 'code' => 502 ),
+				'cookies'  => array(),
+			)
+		);
+		$this->assertSame( 'kautkata_server', Kautkata_API::app( $site, 'GET' )->get_error_code() );
+	}
+
+	public function test_app_network_error() {
+		$site = $this->connect_site();
+		$this->reply_with( new WP_Error( 'http_request_failed', 'timeout' ) );
+		$this->assertSame( 'kautkata_network', Kautkata_API::app( $site, 'GET' )->get_error_code() );
 	}
 }
